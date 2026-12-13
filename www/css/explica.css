@@ -1,0 +1,161 @@
+﻿/* =====================================================================
+   APRENDER BRINCANDO — estilos dos recursos para leigos e crianças
+   ===================================================================== */
+
+/* ---------- temperatura explicada ---------- */
+.termo{grid-template-areas:"r s v" "p p p" "f f c";gap:3px 12px}
+.termo-frase{grid-area:f;margin:0;font-size:12.5px;color:#ffd9a8;line-height:1.35;min-height:17px}
+@media (max-width:1420px){.termo{grid-template-areas:"r s v" "p p p" "f f f"}}
+.termo-presets{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.termo-presets button{padding:3px 10px;flex:none}
+
+/* ---------- botão Aprender ---------- */
+.acoes .bt-aprender{background:linear-gradient(135deg,#ffb000,#ff1f9c 55%,#8b4dff);border-color:transparent;color:#fff;font-weight:700;
+  box-shadow:0 0 18px rgba(255,31,156,.35)}
+.acoes .bt-aprender:hover{filter:brightness(1.12);background:linear-gradient(135deg,#ffb000,#ff1f9c 55%,#8b4dff)}
+.aprender-menu{position:fixed;z-index:35;width:min(380px,calc(100vw - 20px));display:grid;gap:7px;padding:12px;border-radius:16px;
+  background:rgba(10,16,28,.97);border:1px solid var(--linha);box-shadow:var(--sombra);animation:entra .25s}
+.aprender-menu .card{display:grid;gap:2px;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--linha);background:rgba(255,255,255,.04)}
+.aprender-menu .card:hover{background:rgba(94,231,255,.1);border-color:rgba(94,231,255,.4)}
+.aprender-menu .card b{font:600 14.5px var(--display)}
+.aprender-menu .card small{color:var(--mut);font-size:12.5px}
+.menu-tit{margin:6px 2px 0;font:600 12.5px var(--display);color:var(--ciano)}
+.dia-chips{display:flex;flex-wrap:wrap;gap:6px}
+.dia-chips button,.jogo-botoes button,.ajuda-botoes button{border:1px solid var(--linha);background:rgba(255,255,255,.05);border-radius:999px;padding:5px 12px;min-height:32px;font-size:12.5px}
+.dia-chips button:hover,.jogo-botoes button:hover,.ajuda-botoes button:hover{background:rgba(94,231,255,.12);border-color:rgba(94,231,255,.45)}
+.dia-chips button.ativo{background:linear-gradient(135deg,#00c6ff,#8b4dff);border-color:transparent;font-weight:600}
+.jogo-botoes button.prim,.ajuda-botoes button.prim{background:linear-gradient(135deg,#00c6ff,#8b4dff);border-color:transparent;font-weight:600}
+
+/* ---------- leitura em voz alta ---------- */
+.kid-voz{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,212,59,.45)!important;background:rgba(255,212,59,.1)!important;color:#ffe38a;
+  border-radius:999px;padding:4px 12px;min-height:30px;font:600 12.5px var(--display)}
+.kid-voz::before{content:'';width:14px;height:14px;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z'/%3E%3C/svg%3E") center/contain no-repeat}
+.kid-voz.falando{background:rgba(255,212,59,.3)!important;animation:pulsa-voz 1s infinite}
+@keyframes pulsa-voz{50%{box-shadow:0 0 16px rgba(255,212,59,.6)}}
+
+/* ---------- ficha "Explicando fácil" ---------- */
+.inspecao{width:min(400px,calc(100% - 28px))}
+.kid{margin:0 0 14px;padding:13px 14px;border-radius:14px;background:linear-gradient(160deg,rgba(255,212,59,.1),rgba(94,231,255,.06));border:1px solid rgba(255,212,59,.3)}
+.kid header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.kid h3{font:700 14px var(--display);color:#ffe38a;margin:0}
+.kid-txt{margin:0 0 10px;font-size:15px;line-height:1.55}
+.kid-fatos{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
+.kid-fatos li{display:grid;gap:1px;font-size:13.5px}
+.kid-fatos b{font:600 11.5px var(--display);color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.kid-fatos i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px;box-shadow:0 0 8px var(--c)}
+.kid-perigo{display:grid;gap:2px;padding:8px 11px;border-radius:11px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 12%,transparent);font-size:13px;line-height:1.4}
+.kid-perigo b{color:var(--c);font:700 13px var(--display)}
+.ficha-tit{font:600 12.5px var(--display);color:var(--ciano);margin:4px 0 8px}
+.ficha-tit small{color:var(--mut);font-weight:400;margin-left:4px}
+
+/* ---------- glossário "?" ---------- */
+.glos{display:inline-grid;place-items:center;width:18px;height:18px;min-height:0;padding:0;margin-left:3px;border-radius:50%;vertical-align:1px;
+  border:1px solid rgba(94,231,255,.55);background:rgba(94,231,255,.12);color:var(--ciano);font:700 11px var(--display);cursor:help;text-transform:none;letter-spacing:0}
+.glos:hover{background:var(--ciano);color:#04121a}
+.glos-pop{position:fixed;z-index:60;width:min(320px,calc(100vw - 20px));padding:13px 14px;border-radius:14px;background:rgba(10,16,28,.98);
+  border:1px solid rgba(94,231,255,.45);box-shadow:var(--sombra);animation:entra .2s}
+.glos-pop b{font:700 15px var(--display);color:var(--ciano)}
+.glos-pop p{margin:6px 0 10px;font-size:14px;line-height:1.5}
+
+/* ---------- dia a dia ---------- */
+/* fica no "vão" do alto da tabela (acima dos metais de transição), onde não há cubos */
+.dia-banner{position:absolute;left:40%;top:56px;transform:translateX(-50%);z-index:6;width:min(540px,50%);padding:14px 16px;border-radius:16px;
+  background:rgba(10,16,30,.93);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(94,231,255,.4);box-shadow:var(--sombra);animation:surge .3s}
+.legenda:not([hidden])~.dia-banner,.legenda:not([hidden])~.jogo{top:96px}
+.tempo:not([hidden])~.dia-banner,.tempo:not([hidden])~.jogo{top:172px}
+.dia-banner h3{font:700 16px var(--display);margin:0 40px 6px 0;color:var(--ciano)}
+.dia-banner p{margin:0 0 8px;font-size:14px;line-height:1.5}
+.dia-banner .dia-lista{font-size:12.5px;color:var(--mut)}
+.dia-banner .fechar{top:10px;right:10px;width:30px;height:30px}
+
+/* ---------- jogo ---------- */
+.jogo{position:absolute;left:40%;top:56px;transform:translateX(-50%);z-index:7;width:min(540px,50%);padding:14px 18px 16px;border-radius:18px;
+  background:rgba(10,16,30,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,176,0,.45);box-shadow:0 0 30px rgba(255,31,156,.18),var(--sombra);animation:surge .3s}
+.jogo h3{font:700 19px var(--display);margin:0 40px 6px 0;background:linear-gradient(90deg,#ffb000,#ff1f9c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.jogo p{margin:0 0 10px;font-size:14px;line-height:1.5}
+.jogo .fechar{top:10px;right:10px;width:30px;height:30px}
+.jogo-niveis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.jogo-niveis button{display:grid;gap:2px;padding:10px;border-radius:12px;border:1px solid var(--linha);background:rgba(255,255,255,.05)}
+.jogo-niveis button:hover{border-color:#ffb000;background:rgba(255,176,0,.12)}
+.jogo-niveis b{font:700 15px var(--display)}.jogo-niveis small{color:var(--mut);font-size:12px}
+.jogo-ler{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--mut)}
+.jogo-rec{margin-top:8px!important;color:#ffe38a;font-size:13px!important}
+.jogo-topo{display:flex;justify-content:space-between;font:600 12.5px var(--display);color:var(--mut);margin-right:40px}
+.jogo-pts{color:#ffe38a}
+.jogo-barra{height:5px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden;margin:8px 0 10px}
+.jogo-barra i{display:block;height:100%;background:linear-gradient(90deg,#ffb000,#ff1f9c);transition:width .4s}
+.jogo-q{font:600 18px var(--display)!important;line-height:1.4!important}
+.jogo-fb{padding:8px 11px;border-radius:10px;background:rgba(255,255,255,.05);font-size:14px!important}
+.jogo-fb.certo{background:rgba(61,220,132,.15);border:1px solid rgba(61,220,132,.5)}
+.jogo-fb.errado{background:rgba(255,138,61,.12);border:1px solid rgba(255,138,61,.45)}
+.jogo-botoes{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.jogo-estrelas{font-size:34px!important;color:#ffd43b;letter-spacing:4px;text-shadow:0 0 16px rgba(255,212,59,.6);margin:0!important}
+.jogo-novo{color:#3ddc84}
+
+/* ---------- janelas (átomo e dicionário) ---------- */
+.modal{position:fixed;inset:0;z-index:32;display:grid;place-items:center;background:rgba(2,4,8,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:14px}
+.modal-caixa{position:relative;max-height:94vh;overflow:auto;background:rgba(14,22,38,.97);border:1px solid var(--linha);border-radius:20px;padding:22px 24px;box-shadow:var(--sombra);animation:entra .3s}
+.modal-caixa h2{font-size:22px;margin:0 44px 4px 0}
+.modal-sub{margin:0 0 14px;color:var(--mut);font-size:14px;line-height:1.5}
+.atomo-caixa{width:min(980px,100%)}
+.atomo-grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:18px;align-items:start}
+.atomo-vis{background:radial-gradient(circle at 50% 50%,rgba(40,70,120,.35),rgba(0,0,0,.25) 70%);border:1px solid var(--linha);border-radius:16px;aspect-ratio:1}
+.atomo-vis canvas{width:100%;height:100%;display:block}
+.atomo-lado{display:grid;gap:8px}
+.contador{display:grid;grid-template-columns:28px 1fr auto auto 46px auto auto;align-items:center;gap:6px;padding:7px 9px;border-radius:12px;border:1px solid var(--linha);background:rgba(255,255,255,.03)}
+.contador .bola{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 14px var(--display);color:#08101c}
+.c-p .bola{background:radial-gradient(circle at 35% 35%,#ffb0a0,#e0362a)}
+.c-n .bola{background:radial-gradient(circle at 35% 35%,#eef5fb,#7d93a8)}
+.c-e .bola{background:radial-gradient(circle at 35% 35%,#c4f4ff,#2fa8e8)}
+.contador b{font:600 14px var(--display)}
+.contador button{min-width:34px;min-height:32px;border-radius:9px;border:1px solid var(--linha);background:rgba(255,255,255,.06);font:700 14px var(--display)}
+.contador button:hover{background:rgba(94,231,255,.15)}
+.contador output{text-align:center;font:700 18px var(--display);font-variant-numeric:tabular-nums}
+.atomo-info{padding:12px 13px;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid var(--linha);min-height:120px}
+.at-nome{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.at-nome b{min-width:58px;height:58px;padding:0 8px;border-radius:13px;display:grid;place-items:center;font:700 26px var(--display);background:var(--c);color:#06101c;box-shadow:0 0 22px color-mix(in srgb,var(--c) 60%,transparent)}
+.at-nome b sup{font-size:14px}
+.at-nome span{font-size:14px;color:var(--mut)}.at-nome strong{display:block;font:700 19px var(--display);color:var(--ink)}
+.at-nome.vazio{font:700 40px var(--display);color:var(--mut)}
+.at-lista{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:6px;font-size:13.5px;line-height:1.45}
+.at-lista b{display:block;font:600 11.5px var(--display);color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.at-lista .estavel{color:#8ff0b8}.at-lista .medio{color:#ffe38a}.at-lista .instavel{color:#ffab8a}
+.at-fato{margin:0 0 8px;font-size:13px;color:#cfe0f5;line-height:1.45}
+.atomo-lado h4{margin:4px 0 0;font:600 13px var(--display);color:var(--ciano)}
+.atomo-desafios{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:13px;color:var(--mut)}
+.atomo-desafios .feito{color:#8ff0b8}
+.dic-caixa{width:min(720px,100%)}
+.dic-caixa input{width:100%;min-height:40px;padding:0 12px;border-radius:11px;border:1px solid var(--linha);background:rgba(0,0,0,.3);color:var(--ink);font:500 14px var(--texto);outline:none;margin-bottom:10px}
+.dic-caixa input:focus{border-color:var(--ciano)}
+.dic-lista{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dic-lista li{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start;padding:10px 12px;border-radius:12px;border:1px solid var(--linha);background:rgba(255,255,255,.03)}
+.dic-lista b{font:700 15px var(--display);color:var(--ciano)}
+.dic-lista p{margin:3px 0 0;font-size:14px;line-height:1.5}
+.dic-lista .vazio{display:block;color:var(--mut)}
+
+/* ---------- tour ---------- */
+.tour{position:fixed;inset:0;z-index:55}
+.tour-luz{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(2,5,12,.72),0 0 0 2px var(--ciano),0 0 30px rgba(94,231,255,.6);transition:all .35s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.tour-caixa{position:fixed;width:min(400px,calc(100vw - 24px));padding:16px 18px;border-radius:16px;background:rgba(12,20,36,.98);border:1px solid rgba(94,231,255,.5);box-shadow:var(--sombra);transition:left .35s,top .35s}
+.tour-caixa h3{font:700 18px var(--display);margin:0 0 6px}
+.tour-caixa p{margin:0 0 12px;font-size:14.5px;line-height:1.55}
+.tour-n{font:600 12px var(--display)!important;color:var(--ciano);margin:0 0 4px!important}
+
+/* ---------- ajuda ---------- */
+.ajuda-intro{margin:0 0 12px;font-size:15px;line-height:1.55}
+.ajuda-botoes{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+
+@media (max-width:820px){
+  .dia-banner,.jogo{left:50%;width:calc(100% - 24px)}
+  .atomo-grade{grid-template-columns:1fr}
+  .atomo-vis{max-width:360px;width:100%;margin:0 auto}
+  .jogo-niveis{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .contador{grid-template-columns:26px 1fr auto 40px auto}
+  .contador button[data-d="10"],.contador button[data-d="-10"]{display:none}
+  .acoes .bt-aprender{order:-1}
+}
+@keyframes surge{from{opacity:0;transform:translate(-50%,-10px)}}

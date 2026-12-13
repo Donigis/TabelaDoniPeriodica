@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#05070d">
+<title>Tabela Periódica 3D</title>
+<meta name="claude:search" content="Tabela periódica interativa em 3D com os 118 elementos dentro de cubos de vidro, cada um mostrando a amostra real do elemento (metais, cristais, líquidos, gases e tubos de gás nobre). Inclui um laboratório de síntese onde se combinam átomos por unidades para criar água, sal, ligas e dezenas de substâncias, com controle de temperatura, modelo atômico de Bohr e caderno de descobertas. Parecido com um museu de ciências holográfico ou um simulador de química.">
+<link rel="stylesheet" href="lib/fontes/fontes.css">
+<link rel="stylesheet" href="css/estilo.css?v=3">
+<link rel="stylesheet" href="css/pro.css?v=3">
+<link rel="stylesheet" href="css/explica.css?v=3">
+<link rel="stylesheet" href="css/celular.css?v=3">
+</head>
+<body>
+
+<div id="carregando" class="carregando">
+  <div class="carregando-cubo"><span>H</span></div>
+  <p class="carregando-titulo">Tabela Periódica 3D</p>
+  <p id="carregandoTxt" class="carregando-txt">Preparando o laboratório…</p>
+  <div class="carregando-barra"><i id="carregandoBarra"></i></div>
+</div>
+
+<header class="topo">
+  <div class="marca">
+    <span class="marca-icone" aria-hidden="true"></span>
+    <div>
+      <h1>Tabela Periódica 3D</h1>
+      <p>Laboratório de síntese em tempo real</p>
+    </div>
+  </div>
+
+  <div class="termo" aria-label="Temperatura global">
+    <label for="temp" class="termo-rotulo">Temperatura</label>
+    <input id="temp" type="range" min="0" max="6000" step="1" value="298">
+    <output id="tempValor" for="temp" class="termo-valor">298 K · 25 °C</output>
+    <div class="termo-presets" role="group" aria-label="Temperaturas famosas">
+      <button type="button" data-t="0" title="0 K = −273 °C, o frio máximo possível">Zero absoluto</button>
+      <button type="button" data-t="184" title="−89 °C, a temperatura mais fria já medida na Terra (Antártida)">Polo Sul</button>
+      <button type="button" data-t="298.15" title="25 °C, a temperatura de uma sala">Sala</button>
+      <button type="button" data-t="373.15" title="100 °C, a água ferve">Água fervendo</button>
+      <button type="button" data-t="1473.15" title="1200 °C, lava de vulcão">Lava</button>
+      <button type="button" data-t="5778" title="5505 °C, a superfície do Sol">Sol</button>
+    </div>
+    <p id="contagem" class="termo-contagem"></p>
+    <p id="tempFrase" class="termo-frase" aria-live="polite"></p>
+  </div>
+
+  <nav class="acoes" aria-label="Ações">
+    <button type="button" id="btAprender" class="bt-aprender" aria-haspopup="menu" aria-expanded="false" title="Jogo, Monte um átomo, Dicionário e mais">★ Aprender</button>
+    <button type="button" id="btCaderno" class="bt-caderno">Caderno <b id="cadernoContador">0/0</b></button>
+    <button type="button" id="btVista" title="Recentralizar a tabela">Recentralizar</button>
+    <button type="button" id="btQualidade" title="Alternar qualidade gráfica">Qualidade: alta</button>
+    <button type="button" id="btSom" title="Silenciar ou ativar o som" aria-pressed="false">Som ligado</button>
+    <button type="button" id="btAjuda" title="Como usar">Ajuda</button>
+  </nav>
+</header>
+
+<main id="palco" class="palco">
+  <canvas id="cena" aria-label="Tabela periódica em 3D"></canvas>
+  <div class="ferramentas">
+    <div class="busca">
+      <input id="busca" type="search" placeholder="Buscar elemento  ( / )" autocomplete="off" aria-label="Buscar elemento">
+      <ul id="buscaLista" role="listbox" hidden></ul>
+    </div>
+    <label class="cor-por">Colorir por <select id="corPor"></select></label>
+    <div class="formatos" id="formatos" role="group" aria-label="Formato da tabela">
+      <button type="button" data-f="tabela" class="ativo">Tabela</button><button type="button" data-f="espiral">Espiral</button><button type="button" data-f="helice">Hélice</button><button type="button" data-f="esfera">Esfera</button><button type="button" data-f="blocos">Blocos</button>
+    </div>
+    <button type="button" id="btRelevo" aria-pressed="false" title="A altura de cada bloco mostra o valor da propriedade escolhida">Relevo 3D</button>
+    <button type="button" id="btEstilo" title="Alternar entre cores vibrantes e vidro transparente">Cores vivas</button>
+  </div>
+  <div id="legenda" class="legenda" hidden></div>
+  <div id="tempo" class="tempo" hidden><button type="button" id="anoPlay">▶ Viajar no tempo</button><input type="range" id="anoFaixa" min="1650" max="2016" value="2016" aria-label="Ano"><p id="anoTxt"></p></div>
+  <div id="dicaHover" class="dica-hover" hidden></div>
+  <div class="filtros" id="filtros" role="toolbar" aria-label="Filtros de família e estado"></div>
+  <div id="selecao" class="selecao" hidden></div>
+  <p class="instrucao">Arraste o fundo para girar · roda para zoom · botão direito para mover · arraste um cubo até a câmara · duplo clique para inspecionar</p>
+
+  <section id="inspecao" class="inspecao" hidden aria-live="polite">
+    <button type="button" class="fechar" id="fecharInspecao" aria-label="Fechar inspeção">✕</button>
+    <div id="inspecaoConteudo"></div>
+  </section>
+</main>
+
+<aside id="reator" class="reator">
+  <header class="reator-topo">
+    <div>
+      <h2>Câmara de Síntese</h2>
+      <p>Combine elementos por unidades e reaja</p>
+    </div>
+    <button type="button" id="btRecolher" class="bt-recolher" aria-label="Recolher ou expandir a câmara">▾</button>
+  </header>
+  <div class="reator-vista" id="reatorVista">
+    <canvas id="cenaReator" aria-label="Câmara de síntese em 3D"></canvas>
+    <div class="modo" role="group" aria-label="Modo de visualização">
+      <button type="button" id="modoMacro" class="ativo">Substância real</button>
+      <button type="button" id="modoMicro">Molécula 3D</button>
+    </div>
+    <div class="soltar">Solte para adicionar 1 unidade</div>
+    <div id="detectado" class="detectado" hidden>Combinação reconhecida</div>
+  </div>
+  <div id="formula" class="formula">Câmara vazia</div>
+  <ul id="unidades" class="unidades"></ul>
+  <div class="reator-botoes">
+    <button type="button" id="btSintetizar" class="bt-sintetizar">Sintetizar / Reagir</button>
+    <button type="button" id="btEsvaziar" class="bt-esvaziar">Esvaziar câmara</button>
+  </div>
+  <div id="mensagem" class="mensagem" aria-live="polite"></div>
+  <article id="resultado" class="resultado" hidden></article>
+</aside>
+
+<aside id="caderno" class="caderno" hidden aria-label="Caderno de Descobertas">
+  <header>
+    <div>
+      <h2>Caderno de Descobertas</h2>
+      <p id="cadernoResumo"></p>
+    </div>
+    <button type="button" class="fechar" id="fecharCaderno" aria-label="Fechar caderno">✕</button>
+  </header>
+  <div class="progresso"><i id="cadernoBarra"></i></div>
+  <div id="cadernoLista" class="caderno-lista"></div>
+  <button type="button" id="btZerar" class="bt-zerar">Apagar descobertas</button>
+</aside>
+
+<div id="ajuda" class="ajuda" hidden role="dialog" aria-modal="true" aria-labelledby="ajudaTitulo">
+  <div class="ajuda-caixa">
+    <button type="button" class="fechar" id="fecharAjuda" aria-label="Fechar ajuda">✕</button>
+    <h2 id="ajudaTitulo">Como usar o laboratório</h2>
+    <p class="ajuda-intro">Tudo o que existe é feito de <b>118 tipos de átomos</b>, chamados <b>elementos</b>. Cada cubo desta tabela é um deles, com uma amostra de verdade dentro.</p>
+    <div class="ajuda-botoes"><button type="button" class="prim" data-acao="tour">Fazer o tour guiado</button><button type="button" data-acao="jogo">Jogar Caça ao Elemento</button><button type="button" data-acao="dicionario">Abrir o Dicionário</button></div>
+    <ol>
+      <li><b>Olhar em volta</b>: arraste o fundo com o mouse para girar a tabela, use a rodinha para chegar mais perto e o botão direito para empurrar para o lado. Perdeu-se? Clique em <b>Recentralizar</b>.</li>
+      <li><b>Conhecer um elemento</b>: passe o mouse por cima de um cubo para ver o nome. <b>Dois cliques</b> abrem a ficha com a parte <b>“Explicando fácil”</b>, o botão <b>Ouvir</b> (lê em voz alta) e o <b>?</b> que explica cada palavra difícil.</li>
+      <li><b>Esquentar e esfriar</b>: arraste a <b>Temperatura</b> ou use os botões (Polo Sul, Lava, Sol…) e veja os elementos derreterem, ferverem ou congelarem de verdade.</li>
+      <li><b>Criar substâncias</b>: arraste um cubo até a <b>Câmara de Síntese</b> (à direita) ou clique nele e use <b>+1</b>. Exemplo: 2 × H + 1 × O e clique em <b>Sintetizar</b> → água! Se não der certo, a câmara explica o porquê.</li>
+      <li><b>Aprender brincando</b>: no botão <b>★ Aprender</b> tem o jogo, o <b>Monte um átomo</b>, o Dicionário e “Onde os elementos estão no dia a dia” (no corpo, no celular, na cozinha…).</li>
+      <li><b>Explorar mais</b>: procure qualquer elemento (tecla <kbd>/</kbd>), mude o que as cores mostram em “Colorir por”, ligue o <b>Relevo 3D</b> ou troque o formato da tabela.</li>
+      <li><b>Colecionar</b>: cada substância que você cria vai para o <b>Caderno de Descobertas</b>, que também dá dicas de receitas.</li>
+    </ol>
+    <p class="ajuda-nota">Atalhos: <kbd>Enter</kbd> sintetiza · <kbd>Esc</kbd> fecha janelas · <kbd>Delete</kbd> esvazia a câmara · <kbd>/</kbd> busca.</p>
+  </div>
+</div>
+
+<div id="arrasto" class="arrasto" hidden></div>
+<div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+
+<!-- ?v=3 força o navegador a carregar a versão nova dos arquivos (evita ficar com a antiga em cache) -->
+<script src="js/dados-elementos.js?v=3"></script>
+<script src="js/dados-substancias.js?v=3"></script>
+<script src="js/quimica.js?v=3"></script>
+<script src="js/dados-extra.js?v=3"></script>
+<script src="js/dados-criancas.js?v=3"></script>
+<script src="js/audio.js?v=3"></script>
+<script src="js/orbitais.js?v=3"></script>
+<script src="js/pro.js?v=3"></script>
+<script src="js/visuais.js?v=3"></script>
+<script src="js/tabela.js?v=3"></script>
+<script src="js/reator.js?v=3"></script>
+<script src="js/explica.js?v=3"></script>
+<script src="js/celular.js?v=3"></script>
+<script src="js/app.js?v=3"></script>
+
+<script type="importmap">
+{ "imports": {
+  "three": "./lib/three/three.module.js",
+  "three/addons/": "./lib/three/addons/"
+} }
+</script>
+<script type="module">
+  const txt = document.getElementById('carregandoTxt');
+  try {
+    txt.textContent = 'Carregando o motor 3D (Three.js)…';
+    const THREE = await import('three');
+    const [oc, re, rb, bu, ec, rp, ub, op] = await Promise.all([
+      import('three/addons/controls/OrbitControls.js'),
+      import('three/addons/environments/RoomEnvironment.js'),
+      import('three/addons/geometries/RoundedBoxGeometry.js'),
+      import('three/addons/utils/BufferGeometryUtils.js'),
+      import('three/addons/postprocessing/EffectComposer.js'),
+      import('three/addons/postprocessing/RenderPass.js'),
+      import('three/addons/postprocessing/UnrealBloomPass.js'),
+      import('three/addons/postprocessing/OutputPass.js')
+    ]);
+    window.THREE = THREE;
+    TP.LIB = {
+      OrbitControls: oc.OrbitControls, RoomEnvironment: re.RoomEnvironment, RoundedBoxGeometry: rb.RoundedBoxGeometry,
+      mergeGeometries: bu.mergeGeometries, mergeVertices: bu.mergeVertices, EffectComposer: ec.EffectComposer,
+      RenderPass: rp.RenderPass, UnrealBloomPass: ub.UnrealBloomPass, OutputPass: op.OutputPass
+    };
+    await TP.App.iniciar();
+  } catch (e) {
+    console.error(e);
+    txt.textContent = 'Não foi possível iniciar o 3D: ' + (e && e.message ? e.message : e) + '. Feche e abra o aplicativo de novo. Se continuar, o celular pode não ter suporte a gráficos 3D (WebGL).';
+    document.getElementById('carregando').classList.add('erro');
+  }
+</script>
+</body>
+</html>

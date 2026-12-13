@@ -1,0 +1,73 @@
+/* =====================================================================
+   AJUSTES DO CELULAR (só existe na versão para celular)
+   · qualidade gráfica "leve" na primeira vez (esquenta menos, gasta menos bateria)
+   · leitura em voz alta pelo Android (a tela do app não tem a voz do navegador)
+   · botão "voltar" do Android fecha janelas antes de sair do app
+   · dica para deitar o celular
+   ===================================================================== */
+window.TP = window.TP || {};
+(function () {
+  TP.CELULAR = true;
+  document.documentElement.classList.add('celular');
+  const $ = id => document.getElementById(id);
+
+  try { if (!localStorage.getItem('tp3d.qualidade')) localStorage.setItem('tp3d.qualidade', '"leve"'); } catch (e) {}
+
+  const cap = window.Capacitor;
+  const nativo = !!(cap && cap.isNativePlatform && cap.isNativePlatform());
+  const P = (cap && cap.Plugins) || {};
+
+  /* ---------- voz (plugin nativo de texto-para-fala) ---------- */
+  if (nativo && P.TextToSpeech && TP.Explica) {
+    let vez = 0;
+    TP.Explica.falar = function (txt, botao) {
+      const jaFalando = botao && botao.classList.contains('falando');
+      P.TextToSpeech.stop().catch(() => {});
+      document.querySelectorAll('.falando').forEach(b => b.classList.remove('falando'));
+      if (jaFalando) return;
+      const minha = ++vez;
+      if (botao) botao.classList.add('falando');
+      P.TextToSpeech.speak({
+        text: String(txt).replace(/[₀-₉]/g, d => '₀₁₂₃₄₅₆₇₈₉'.indexOf(d)),
+        lang: 'pt-BR', rate: 1.0, pitch: 1.05, volume: 1.0, category: 'ambient'
+      }).catch(() => aviso('Instale a voz em português nas configurações do Android (Saída de texto para fala).'))
+        .finally(() => { if (botao && minha === vez) botao.classList.remove('falando'); });
+    };
+    TP.Explica.calar = function () {
+      vez++; P.TextToSpeech.stop().catch(() => {});
+      document.querySelectorAll('.falando').forEach(b => b.classList.remove('falando'));
+    };
+  }
+
+  /* ---------- botão voltar ---------- */
+  function fecharAlgo() {
+    if (TP.Explica && TP.Explica.esc()) return true;
+    if ($('ajuda') && !$('ajuda').hidden) { $('ajuda').hidden = true; return true; }
+    if ($('caderno') && !$('caderno').hidden) { $('caderno').hidden = true; return true; }
+    if (TP.Tabela && TP.Tabela.emInspecao && TP.Tabela.emInspecao()) { TP.App.fecharInspecao(); return true; }
+    const r = $('reator');
+    if (r && innerWidth < 980 && !r.classList.contains('recolhido')) { r.classList.add('recolhido'); return true; }
+    if ($('selecao') && !$('selecao').hidden) { TP.App.selecionar(null); return true; }
+    return false;
+  }
+  if (nativo && P.App) {
+    P.App.addListener('backButton', () => { if (!fecharAlgo()) P.App.exitApp(); });
+    // ao sair do app, para a voz
+    P.App.addListener('pause', () => { if (TP.Explica && TP.Explica.calar) TP.Explica.calar(); });
+  }
+
+  /* ---------- avisos ---------- */
+  let tAviso;
+  function aviso(txt) { const a = $('aviso'); if (!a) return; a.textContent = txt; a.classList.add('ver'); clearTimeout(tAviso); tAviso = setTimeout(() => a.classList.remove('ver'), 4200); }
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      if (innerHeight > innerWidth && innerWidth < 700 && !sessionStorage.getItem('tp3d.dicaDeitar')) {
+        sessionStorage.setItem('tp3d.dicaDeitar', '1');
+        aviso('Dica: deite o celular para ver a tabela maior');
+      }
+    }, 9000);
+  });
+
+  // ao girar a tela, reenquadra a tabela
+  window.addEventListener('orientationchange', () => setTimeout(() => { if (TP.Tabela && TP.Tabela.reenquadrar) TP.Tabela.reenquadrar(); }, 350));
+})();

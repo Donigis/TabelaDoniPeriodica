@@ -1,0 +1,24 @@
+{
+  "name": "tabela-periodica-3d-celular",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tabela Periódica 3D — versão para celular (Android) feita com Capacitor",
+  "scripts": {
+    "copiar-do-pc": "node scripts/copiar-do-pc.js",
+    "preparar": "node scripts/preparar.js",
+    "android": "npx cap add android",
+    "sincronizar": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor-community/text-to-speech": "5.1.0",
+    "@capacitor/android": "6.2.1",
+    "@capacitor/app": "6.0.2",
+    "@capacitor/core": "6.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "6.2.1",
+    "@fontsource/inter": "5.1.1",
+    "@fontsource/sora": "5.1.1",
+    "three": "0.160.0"
+  }
+}

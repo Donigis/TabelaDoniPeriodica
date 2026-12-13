@@ -1,0 +1,13 @@
+{
+  "appId": "br.tabelaperiodica3d.app",
+  "appName": "Tabela Periódica 3D",
+  "webDir": "www",
+  "backgroundColor": "#05070d",
+  "android": {
+    "backgroundColor": "#05070d",
+    "allowMixedContent": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}
