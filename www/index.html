@@ -7,10 +7,13 @@
 <title>Tabela Periódica 3D</title>
 <meta name="claude:search" content="Tabela periódica interativa em 3D com os 118 elementos dentro de cubos de vidro, cada um mostrando a amostra real do elemento (metais, cristais, líquidos, gases e tubos de gás nobre). Inclui um laboratório de síntese onde se combinam átomos por unidades para criar água, sal, ligas e dezenas de substâncias, com controle de temperatura, modelo atômico de Bohr e caderno de descobertas. Parecido com um museu de ciências holográfico ou um simulador de química.">
 <link rel="stylesheet" href="lib/fontes/fontes.css">
-<link rel="stylesheet" href="css/estilo.css?v=3">
-<link rel="stylesheet" href="css/pro.css?v=3">
-<link rel="stylesheet" href="css/explica.css?v=3">
-<link rel="stylesheet" href="css/celular.css?v=3">
+<link rel="stylesheet" href="css/estilo.css?v=7">
+<link rel="stylesheet" href="css/pro.css?v=7">
+<link rel="stylesheet" href="css/explica.css?v=7">
+<link rel="stylesheet" href="css/laboratorio.css?v=7">
+<link rel="stylesheet" href="css/acelerador.css?v=7">
+<link rel="stylesheet" href="css/abas.css?v=7">
+<link rel="stylesheet" href="css/celular.css?v=7">
 </head>
 <body>
 
@@ -22,12 +25,20 @@
 </div>
 
 <header class="topo">
+  <div class="inicio">
   <div class="marca">
     <span class="marca-icone" aria-hidden="true"></span>
     <div>
       <h1>Tabela Periódica 3D</h1>
       <p>Laboratório de síntese em tempo real</p>
     </div>
+  </div>
+
+  <div class="modo-troca" role="group" aria-label="Modo do programa">
+    <button type="button" id="irTabela" aria-pressed="true">Tabela</button>
+    <button type="button" id="irLab" aria-pressed="false" title="Bancada com 4 tubos de ensaio">🧪 Laboratório</button>
+    <button type="button" id="irAcel" aria-pressed="false" title="Transforme átomos e moléculas com um acelerador de partículas">⚛️ Acelerador</button>
+  </div>
   </div>
 
   <div class="termo" aria-label="Temperatura global">
@@ -60,7 +71,7 @@
   <canvas id="cena" aria-label="Tabela periódica em 3D"></canvas>
   <div class="ferramentas">
     <div class="busca">
-      <input id="busca" type="search" placeholder="Buscar elemento  ( / )" autocomplete="off" aria-label="Buscar elemento">
+      <input id="busca" type="search" placeholder="Buscar elemento" title="No computador, a tecla / abre a busca" autocomplete="off" aria-label="Buscar elemento">
       <ul id="buscaLista" role="listbox" hidden></ul>
     </div>
     <label class="cor-por">Colorir por <select id="corPor"></select></label>
@@ -91,6 +102,7 @@
     </div>
     <button type="button" id="btRecolher" class="bt-recolher" aria-label="Recolher ou expandir a câmara">▾</button>
   </header>
+  <button type="button" id="btAbrirLab" class="bt-abrir-lab"><i aria-hidden="true">🧪</i><b>Abrir o Modo Laboratório</b><small>4 tubos com fogo, gelo e eletricidade</small><span aria-hidden="true">→</span></button>
   <div class="reator-vista" id="reatorVista">
     <canvas id="cenaReator" aria-label="Câmara de síntese em 3D"></canvas>
     <div class="modo" role="group" aria-label="Modo de visualização">
@@ -110,6 +122,9 @@
   <article id="resultado" class="resultado" hidden></article>
 </aside>
 
+<section id="lab" class="lab" hidden aria-label="Modo Laboratório"></section>
+<section id="acel" class="acel" hidden aria-label="Acelerador de partículas"></section>
+
 <aside id="caderno" class="caderno" hidden aria-label="Caderno de Descobertas">
   <header>
     <div>
@@ -119,6 +134,7 @@
     <button type="button" class="fechar" id="fecharCaderno" aria-label="Fechar caderno">✕</button>
   </header>
   <div class="progresso"><i id="cadernoBarra"></i></div>
+  <div id="cadernoExp" class="cad-exp"></div>
   <div id="cadernoLista" class="caderno-lista"></div>
   <button type="button" id="btZerar" class="bt-zerar">Apagar descobertas</button>
 </aside>
@@ -129,37 +145,57 @@
     <h2 id="ajudaTitulo">Como usar o laboratório</h2>
     <p class="ajuda-intro">Tudo o que existe é feito de <b>118 tipos de átomos</b>, chamados <b>elementos</b>. Cada cubo desta tabela é um deles, com uma amostra de verdade dentro.</p>
     <div class="ajuda-botoes"><button type="button" class="prim" data-acao="tour">Fazer o tour guiado</button><button type="button" data-acao="jogo">Jogar Caça ao Elemento</button><button type="button" data-acao="dicionario">Abrir o Dicionário</button></div>
-    <ol>
+    <ol class="so-celular">
+      <li><b>Tabela</b>: toque em um elemento e escolha o que fazer: ver a <b>Ficha</b> com a explicação fácil, colocar na câmara (<b>+1</b>), levar ao <b>tubo</b> ou ao <b>acelerador</b>. O botão no alto troca entre a tabela grande e os cubos em 3D.</li>
+      <li><b>Criar</b>: toque nos elementos embaixo da câmara e depois em <b>Sintetizar</b>. Exemplo: 2 × H + 1 × O → água! Se não der certo, a câmara explica o porquê.</li>
+      <li><b>Tubos</b>: 4 tubos de ensaio com fogo, gelo, pressão, faísca e eletricidade. O <b>assistente</b>, no alto, diz o que falta. Toque nele para ler o texto inteiro.</li>
+      <li><b>Acelerar</b>: transforme um elemento em outro e quebre moléculas com um feixe de partículas. Comece pelas <b>Missões</b>.</li>
+      <li><b>Mais</b>: o jogo, o <b>Monte um átomo</b>, o Dicionário, os experimentos guiados e os ajustes de som e qualidade.</li>
+      <li><b>Caderno</b>: fica no alto da tela e guarda tudo o que você já descobriu, com dicas de receitas.</li>
+      <li><b>Dica</b>: o <b>?</b> explica qualquer palavra difícil, e o botão <b>Ouvir</b> lê em voz alta.</li>
+    </ol>
+    <ol class="so-pc">
       <li><b>Olhar em volta</b>: arraste o fundo com o mouse para girar a tabela, use a rodinha para chegar mais perto e o botão direito para empurrar para o lado. Perdeu-se? Clique em <b>Recentralizar</b>.</li>
       <li><b>Conhecer um elemento</b>: passe o mouse por cima de um cubo para ver o nome. <b>Dois cliques</b> abrem a ficha com a parte <b>“Explicando fácil”</b>, o botão <b>Ouvir</b> (lê em voz alta) e o <b>?</b> que explica cada palavra difícil.</li>
       <li><b>Esquentar e esfriar</b>: arraste a <b>Temperatura</b> ou use os botões (Polo Sul, Lava, Sol…) e veja os elementos derreterem, ferverem ou congelarem de verdade.</li>
       <li><b>Criar substâncias</b>: arraste um cubo até a <b>Câmara de Síntese</b> (à direita) ou clique nele e use <b>+1</b>. Exemplo: 2 × H + 1 × O e clique em <b>Sintetizar</b> → água! Se não der certo, a câmara explica o porquê.</li>
+      <li><b>Modo Laboratório</b>: clique em <b>🧪 Laboratório</b>, no alto, para usar 4 tubos de ensaio em 3D, com fogo, gelo, pressão, faísca e eletricidade. O <b>assistente</b> diz o que falta, e os <b>Experimentos guiados</b> ensinam passo a passo.</li>
+      <li><b>Acelerador de partículas</b>: clique em <b>⚛️ Acelerador</b> para transformar um elemento em outro (chumbo em ouro, por exemplo) e para quebrar moléculas com um feixe de elétrons. Comece pelas <b>Missões</b>.</li>
       <li><b>Aprender brincando</b>: no botão <b>★ Aprender</b> tem o jogo, o <b>Monte um átomo</b>, o Dicionário e “Onde os elementos estão no dia a dia” (no corpo, no celular, na cozinha…).</li>
       <li><b>Explorar mais</b>: procure qualquer elemento (tecla <kbd>/</kbd>), mude o que as cores mostram em “Colorir por”, ligue o <b>Relevo 3D</b> ou troque o formato da tabela.</li>
       <li><b>Colecionar</b>: cada substância que você cria vai para o <b>Caderno de Descobertas</b>, que também dá dicas de receitas.</li>
     </ol>
-    <p class="ajuda-nota">Atalhos: <kbd>Enter</kbd> sintetiza · <kbd>Esc</kbd> fecha janelas · <kbd>Delete</kbd> esvazia a câmara · <kbd>/</kbd> busca.</p>
+    <p class="ajuda-nota so-pc">Atalhos: <kbd>Enter</kbd> sintetiza · <kbd>Esc</kbd> fecha janelas · <kbd>Delete</kbd> esvazia a câmara · <kbd>/</kbd> busca.</p>
   </div>
 </div>
 
 <div id="arrasto" class="arrasto" hidden></div>
 <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
 
-<!-- ?v=3 força o navegador a carregar a versão nova dos arquivos (evita ficar com a antiga em cache) -->
-<script src="js/dados-elementos.js?v=3"></script>
-<script src="js/dados-substancias.js?v=3"></script>
-<script src="js/quimica.js?v=3"></script>
-<script src="js/dados-extra.js?v=3"></script>
-<script src="js/dados-criancas.js?v=3"></script>
-<script src="js/audio.js?v=3"></script>
-<script src="js/orbitais.js?v=3"></script>
-<script src="js/pro.js?v=3"></script>
-<script src="js/visuais.js?v=3"></script>
-<script src="js/tabela.js?v=3"></script>
-<script src="js/reator.js?v=3"></script>
-<script src="js/explica.js?v=3"></script>
-<script src="js/celular.js?v=3"></script>
-<script src="js/app.js?v=3"></script>
+<!-- ?v=7 força o navegador a carregar a versão nova dos arquivos (evita ficar com a antiga em cache) -->
+<script src="js/dados-elementos.js?v=7"></script>
+<script src="js/dados-substancias.js?v=7"></script>
+<script src="js/quimica.js?v=7"></script>
+<script src="js/dados-extra.js?v=7"></script>
+<script src="js/dados-criancas.js?v=7"></script>
+<script src="js/dados-nucleos.js?v=7"></script>
+<script src="js/dados-acelerador.js?v=7"></script>
+<script src="js/acelerador.js?v=7"></script>
+<script src="js/dados-lab.js?v=7"></script>
+<script src="js/lab-quimica.js?v=7"></script>
+<script src="js/audio.js?v=7"></script>
+<script src="js/orbitais.js?v=7"></script>
+<script src="js/pro.js?v=7"></script>
+<script src="js/visuais.js?v=7"></script>
+<script src="js/tabela.js?v=7"></script>
+<script src="js/reator.js?v=7"></script>
+<script src="js/explica.js?v=7"></script>
+<script src="js/lab-cena.js?v=7"></script>
+<script src="js/lab-ui.js?v=7"></script>
+<script src="js/acelerador-ui.js?v=7"></script>
+<script src="js/abas.js?v=7"></script>
+<script src="js/celular.js?v=7"></script>
+<script src="js/app.js?v=7"></script>
 
 <script type="importmap">
 { "imports": {
