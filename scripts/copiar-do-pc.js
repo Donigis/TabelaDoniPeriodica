@@ -38,10 +38,10 @@ const trocas = [
   // fontes locais (funciona sem internet)
   [/<link rel="preconnect"[^>]*>\s*/g, ''],
   [/<link href="https:\/\/fonts\.googleapis\.com[^>]*>/, '<link rel="stylesheet" href="lib/fontes/fontes.css">'],
-  // estilo extra do celular
-  [/(<link rel="stylesheet" href="css\/explica\.css[^"]*">)/, '$1\n<link rel="stylesheet" href="css/celular.css?v=3">'],
+  // estilo extra do celular (depois de todos os outros estilos, para valer por cima deles)
+  [/\s*<\/head>/, '\n<link rel="stylesheet" href="css/celular.css?v=7">\n</head>'],
   // ajustes do celular carregam antes do app.js
-  [/(<script src="js\/app\.js[^"]*"><\/script>)/, '<script src="js/celular.js?v=3"></script>\n$1'],
+  [/(<script src="js\/app\.js[^"]*"><\/script>)/, '<script src="js/celular.js?v=7"></script>\n$1'],
   // Three.js local (funciona sem internet)
   ['https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js', './lib/three/three.module.js'],
   ['https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/', './lib/three/addons/'],
