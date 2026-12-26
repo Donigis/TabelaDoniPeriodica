@@ -6,12 +6,22 @@ Esta pasta é o aplicativo de celular. É a mesma tabela da versão de PC, com e
 - **Feita para o dedo**:
   - arrastar gira a tabela;
   - dois dedos dão zoom;
-  - **um toque** seleciona o elemento;
-  - **dois toques** abrem a ficha completa.
+  - **um toque** no elemento abre um menu: ver a ficha, colocar na câmara, levar ao tubo ou ao acelerador.
+- **Cinco abas**, sempre à vista (embaixo com o celular em pé, na lateral com ele deitado):
+  - **Tabela**: em tamanho grande, fácil de tocar. O botão **Ver em 3D** mostra os cubos;
+  - **Criar**: a câmara em cima e os elementos logo embaixo, para juntar e sintetizar;
+  - **Tubos**: os 4 tubos de ensaio;
+  - **Acelerar**: o acelerador de partículas, com 18 missões;
+  - **Mais**: jogo, dicionário, caderno, ajuda, som e qualidade.
 - **Ouvir**: os botões de leitura usam a voz do próprio Android.
-- **Botão voltar do Android**: fecha a janela aberta (ficha, jogo, dicionário…). Só sai do aplicativo quando não há nada aberto.
+- **Botão voltar do Android**: fecha a janela aberta (ficha, jogo, dicionário…). Das outras abas, volta para a Tabela. Só sai do aplicativo quando não há mais nada aberto.
 - **Tela mais limpa**: as barras deslizam para o lado e o celular começa na qualidade "leve", que esquenta menos e gasta menos bateria. Dá para trocar no botão **Qualidade**.
 - **Celular em pé ou deitado**: as duas formas funcionam. Deitado, a tabela fica maior.
+- **Modo Laboratório**: toque na aba **Tubos** para usar os 4 tubos de ensaio em 3D, com sons e 15 experimentos guiados.
+  - Toque em um tubo para escolhê-lo e depois nos ingredientes. Para despejar, use os botões **Despejar o Tubo 1 no: Tubo 2, 3 ou 4** (no celular não é preciso arrastar).
+  - Em pé, os tubos ficam no alto. Deitado, ficam parados à esquerda, e o resto rola à direita.
+  - O botão voltar fecha a explicação ou a janela aberta, depois volta para a tabela.
+  - Se o celular não der conta do 3D, os tubos passam sozinhos para um desenho simples. Tudo continua funcionando.
 
 ---
 
