@@ -12,6 +12,11 @@
    fx   = efeito da reação: exo | cristal | fluido | liga
    ex   = explicação educativa
    Ligas: liga = frações atômicas aceitas por elemento; rec = receita exemplo
+   lab  = (opcional) condições para criar a substância na bancada do Modo
+          Laboratório: tempMin, tempMax (K), pressaoMin, pressaoMax (atm),
+          requerFaisca, requerEletrolise, requerAgitador, catalisador...
+          Sem "lab", valem as regras gerais de js/lab-quimica.js.
+          As reações entre substâncias ficam em js/dados-lab.js.
    ===================================================================== */
 window.TP = window.TP || {};
 
@@ -65,7 +70,7 @@ TP.SUBSTANCIAS = [
  ex:'A mistura H₂ + Cl₂ explode quando exposta à luz. Dissolvido em água forma o ácido muriático da limpeza; nosso estômago produz HCl (pH ≈ 1,5–2) para digerir proteínas.'},
 {id:'hf',f:'HF',n:'Ácido fluorídrico',iu:'Fluoreto de hidrogênio',lig:'Covalente muito polar',cat:'Ácido',est:'Gasoso (líquido abaixo de 19,5 °C)',
  vis:{t:'gas',c:'#f2f7ee',d:.4},smi:'F',fx:['exo','fluido'],
- ex:'O único ácido capaz de corroer o vidro: usado para gravar vidros e fabricar chips. Embora seja um ácido “fraco”, é extremamente perigoso porque atravessa a pele e ataca o cálcio dos ossos.'},
+ ex:'O ácido famoso por corroer até o vidro: usado para gravar vidros e fabricar chips. Embora seja um ácido “fraco”, é extremamente perigoso porque atravessa a pele e ataca o cálcio dos ossos.'},
 {id:'hcn',f:'HCN',n:'Ácido cianídrico',iu:'Metanonitrila (cianeto de hidrogênio)',lig:'Covalente (tripla C≡N)',cat:'Ácido',est:'Líquido muito volátil (ferve a 26 °C)',
  vis:{t:'gas',c:'#f0f6ff',d:.4},smi:'C#N',fx:'fluido',
  ex:'Molécula linear e extremamente tóxica: bloqueia a respiração celular. Tem leve odor de amêndoas amargas, que só parte das pessoas consegue perceber (característica genética).'},
@@ -85,7 +90,7 @@ TP.SUBSTANCIAS = [
 /* ---------------------------- SAIS E CRISTAIS IÔNICOS ---------------------------- */
 {id:'nacl',f:'NaCl',n:'Sal de cozinha',iu:'Cloreto de sódio',lig:'Iônica',cat:'Sal',est:'Sólido',
  vis:{t:'cri',c:'#f4f6fa',h:'cubo',tr:1},smi:'[Na+].[Cl-]',lat:'salgema',fx:['exo','cristal'],
- ex:'O sódio doa seu único elétron de valência ao cloro: surgem os íons Na⁺ e Cl⁻, que se organizam numa rede cúbica (cada íon cercado por 6 de carga oposta). A reação 2 Na + Cl₂ é violenta e luminosa — e o produto é o sal que temperamos a comida!'},
+ ex:'O sódio doa seu único elétron de valência ao cloro: surgem os íons Na⁺ e Cl⁻, que se organizam numa rede cúbica (cada íon cercado por 6 de carga oposta). A reação 2 Na + Cl₂ é violenta e luminosa — e o produto é o sal com que temperamos a comida!'},
 {id:'kcl',f:'KCl',n:'Cloreto de potássio',iu:'Cloreto de potássio',lig:'Iônica',cat:'Sal',est:'Sólido',
  vis:{t:'cri',c:'#f6f6f6',h:'cubo',tr:1},smi:'[K+].[Cl-]',lat:'salgema',fx:['exo','cristal'],
  ex:'Mesma rede cúbica do sal de cozinha. Usado como “sal light” (com menos sódio) e como principal fertilizante potássico do mundo.'},
@@ -134,6 +139,18 @@ TP.SUBSTANCIAS = [
 {id:'pbs',f:'PbS',n:'Galena',iu:'Sulfeto de chumbo(II)',lig:'Iônica (caráter covalente)',cat:'Sulfeto (mineral)',est:'Sólido',
  vis:{t:'cri',c:'#6f7379',h:'cubo',m:.85,r:.25},smi:'[Pb+2].[S-2]',lat:'salgema',fx:'cristal',
  ex:'Principal minério de chumbo, com cubos cinza-prateados. Foi o detector dos primeiros rádios de cristal (“rádio de galena”).'},
+{id:'acetato',f:'C₂H₃NaO₂',n:'Acetato de sódio',iu:'Etanoato de sódio',lig:'Iônica e covalente',cat:'Sal',est:'Sólido',
+ vis:{t:'cri',c:'#fbfbfb',h:'agulha',tr:1},smi:'[Na+].CC([O-])=O',fx:'cristal',
+ ex:'É o que sobra na água quando vinagre encontra bicarbonato. Nas bolsas térmicas de “clicar e esquentar”, é ele que cristaliza de repente e libera calor. Também tempera batatas sabor sal e vinagre.'},
+{id:'agno3',f:'AgNO₃',n:'Nitrato de prata',iu:'Nitrato de prata',lig:'Iônica e covalente',cat:'Sal',est:'Sólido',
+ vis:{t:'cri',c:'#f5f6f8',h:'prisma',tr:1},smi:'[Ag+].[O-][N+](=O)[O-]',fx:'cristal',
+ ex:'Sal de prata que se dissolve muito bem em água. Serve para detectar cloretos: uma gota em água com sal forma na hora um sólido branco (AgCl). Mancha a pele de preto, pois a luz o transforma em prata metálica.'},
+{id:'nano3',f:'NaNO₃',n:'Salitre do Chile',iu:'Nitrato de sódio',lig:'Iônica e covalente',cat:'Sal',est:'Sólido',
+ vis:{t:'cri',c:'#f7f7f3',h:'romboedro',tr:1},smi:'[Na+].[O-][N+](=O)[O-]',fx:'cristal',
+ ex:'Extraído do deserto do Atacama, foi o principal fertilizante nitrogenado do mundo antes do processo Haber-Bosch. Hoje também guarda calor em usinas solares, na forma de sal fundido.'},
+{id:'zncl2',f:'ZnCl₂',n:'Cloreto de zinco',iu:'Cloreto de zinco',lig:'Iônica (com caráter covalente)',cat:'Sal',est:'Sólido',
+ vis:{t:'po',c:'#f6f7f7'},smi:'[Zn+2].[Cl-].[Cl-]',fx:'cristal',
+ ex:'Forma-se quando o zinco é atacado pelo ácido clorídrico, reação que borbulha hidrogênio. Usado em pilhas comuns e para limpar metais antes da solda. Puxa tanta umidade do ar que chega a se dissolver sozinho.'},
 
 /* ---------------------------- BASES ---------------------------- */
 {id:'naoh',f:'NaOH',n:'Soda cáustica',iu:'Hidróxido de sódio',lig:'Iônica e covalente',cat:'Base',est:'Sólido',

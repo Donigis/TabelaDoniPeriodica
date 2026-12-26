@@ -9,7 +9,7 @@ window.TP = window.TP || {};
   const LIM = .9;
   let tmp, tmp2;
   const cacheRotulo = {};
-  let efeitos = [];
+  let efeitos = [], emprestado = null, bloom;
 
   R.init = function () {
     const L = TP.LIB;
@@ -32,15 +32,36 @@ window.TP = window.TP || {};
     camara(); bancada();
     composer = new L.EffectComposer(renderer);
     composer.addPass(new L.RenderPass(scene, camera));
-    composer.addPass(new L.UnrealBloomPass(new THREE.Vector2(256, 256), .7, .5, 1.1));
+    bloom = new L.UnrealBloomPass(new THREE.Vector2(256, 256), .7, .5, 1.1); composer.addPass(bloom);
     composer.addPass(new L.OutputPass());
     new ResizeObserver(redim).observe(caixa); redim();
     canvas.addEventListener('pointerdown', () => { controls.autoRotate = false; clearTimeout(R._ar); });
     canvas.addEventListener('pointerup', () => { R._ar = setTimeout(() => controls.autoRotate = true, 4000); });
   };
+  /* ---------- empréstimo do contexto WebGL ao Modo Laboratório ----------
+     O navegador limita quantos contextos 3D uma página pode ter, então a bancada usa este mesmo
+     canvas enquanto está aberta (a câmara fica escondida e parada) e devolve quando fecha. */
+  R.emprestar = function (onde) {
+    if (!emprestado) emprestado = {pr: renderer.getPixelRatio(), exp: renderer.toneMappingExposure, rotulo: canvas.getAttribute('aria-label')};
+    canvas.setAttribute('aria-hidden', 'true'); canvas.removeAttribute('aria-label'); onde.prepend(canvas);
+    return {renderer, canvas, ambiente: scene.environment};
+  };
+  R.devolver = function () {
+    if (!emprestado) return; const e = emprestado; emprestado = null;
+    caixa.prepend(canvas); canvas.removeAttribute('aria-hidden'); canvas.setAttribute('aria-label', e.rotulo);
+    renderer.setRenderTarget(null); renderer.setPixelRatio(e.pr); renderer.toneMappingExposure = e.exp; redim();
+  };
+  R.qualidade = function (q) {
+    const pr = Math.min(q === 'alta' ? 2 : 1, devicePixelRatio); bloom.enabled = q === 'alta'; composer.setPixelRatio(pr);
+    if (emprestado) emprestado.pr = pr; else { renderer.setPixelRatio(pr); redim(); }
+  };
   function redim() {
+    if (emprestado) return;
     const w = caixa.clientWidth, h = caixa.clientHeight; if (!w || !h) return;
-    renderer.setSize(w, h, false); composer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
+    renderer.setSize(w, h, false); composer.setSize(w, h); camera.aspect = w / h;
+    // celular em pé: a câmara fica menor e mais embaixo, para o cubo não sumir atrás dos botões
+    if (TP.Abas && TP.Abas.movel() && w / h > 1.25) { camera.zoom = .8; camera.setViewOffset(w, h, 0, -h * .09, w, h); } else { camera.zoom = 1; camera.clearViewOffset(); }
+    camera.updateProjectionMatrix();
     R._escala = h / 2;
   }
 
@@ -203,6 +224,7 @@ window.TP = window.TP || {};
 
   /* ---------- laço ---------- */
   R.quadro = function (t, dt) {
+    if (emprestado) return;
     aneis.forEach((a, i) => { a.rotation.x = Math.PI / 2 + Math.sin(t * .4 + i) * .25; a.rotation.y = t * (i ? -.3 : .25) * (reacao ? 6 : 1); a.position.y = Math.sin(t * .8 + i * 2) * .05 - .02; });
     arestasMat.opacity = .45 + (reacao ? .4 * Math.abs(Math.sin(t * 12)) : .1 * Math.sin(t * 2));
     // física dos átomos

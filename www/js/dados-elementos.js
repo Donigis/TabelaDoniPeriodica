@@ -5,7 +5,7 @@
    Curiosidade, flag]
    flag 'e' = pontos de fusão/ebulição estimados (elementos sintéticos).
    null = valor desconhecido / não aplicável a 1 atm.
-   Fontes de referência: IUPAC (massas padrão), CRC Handbook / PubChem.
+   Fontes de referência: IUPAC (massas padrão, revisão de 2024), CRC Handbook / PubChem.
    ===================================================================== */
 window.TP = window.TP || {};
 
@@ -49,10 +49,10 @@ TP.ELEMENTOS_RAW = [
 [37,'Rb','Rubídio',85.468,39.30,688,'Relógios atômicos de rubídio sincronizam redes de telefonia e satélites de GPS.'],
 [38,'Sr','Estrôncio',87.62,777,1377,'Dá a cor vermelha intensa aos fogos de artifício e sinalizadores.'],
 [39,'Y','Ítrio',88.906,1526,3345,'Componente dos LEDs brancos (granada YAG) e de supercondutores de alta temperatura.'],
-[40,'Zr','Zircônio',91.224,1855,4377,'Reveste as varetas de combustível nuclear. A zircônia cúbica imita diamantes em joias.'],
+[40,'Zr','Zircônio',91.222,1855,4377,'Reveste as varetas de combustível nuclear. A zircônia cúbica imita diamantes em joias.'],
 [41,'Nb','Nióbio',92.906,2477,4744,'O Brasil detém cerca de 90% da produção mundial. Ímãs supercondutores de nióbio-titânio equipam a ressonância magnética.'],
 [42,'Mo','Molibdênio',95.95,2623,4639,'Fortalece aços de alta resistência e é essencial para enzimas que fixam nitrogênio nas plantas.'],
-[43,'Tc','Tecnécio','[98]',2157,4265,'Primeiro elemento produzido artificialmente (1937). O Tc-99m é o radioisótopo mais usado em exames médicos.'],
+[43,'Tc','Tecnécio','[97]',2157,4265,'Primeiro elemento produzido artificialmente (1937). O Tc-99m é o radioisótopo mais usado em exames médicos.'],
 [44,'Ru','Rutênio',101.07,2334,4150,'Usado em contatos elétricos de alta durabilidade, discos rígidos e catalisadores.'],
 [45,'Rh','Ródio',102.91,1964,3695,'Um dos metais mais caros do mundo; essencial nos catalisadores automotivos e no banho de joias.'],
 [46,'Pd','Paládio',106.42,1554.9,2963,'Usado em catalisadores automotivos; absorve até 900 vezes o próprio volume em hidrogênio.'],

@@ -1397,7 +1397,7 @@ window.TP = window.TP || {};
      ===================================================================== */
   V.bohr = function (el) {
     const g = new THREE.Group();
-    const A = Math.max(el.z, Math.round(el.massaNum)), Nn = A - el.z;
+    const A = TP.Acel.comum(el.z).a, Nn = A - el.z; // isótopo mais comum
     const total = Math.min(A, 90), np = Math.max(1, Math.round(total * el.z / A)), nn = total - np;
     const rN = .055 * Math.cbrt(total);
     const mp = new THREE.MeshPhysicalMaterial({color: '#ff5a4f', roughness: .35, clearcoat: .6, emissive: '#5a0d08', emissiveIntensity: .4});

@@ -63,7 +63,9 @@ window.TP = window.TP || {};
     const vis = id => { const n = document.getElementById(id); return n && !n.hidden; };
     const topoPx = vis('tempo') ? 150 : vis('legenda') ? 88 : 56, basePx = (document.getElementById('filtros').offsetHeight || 80) + 16;
     const dist = Math.max(14, (largura / 2) / Math.tan(hFov / 2), (11.7 / 2) / Math.tan(vFov / 2) * h / Math.max(200, h - topoPx - basePx));
-    camera.setViewOffset(w, h, 0, (basePx - topoPx) / 2, w, h);
+    // com a ficha aberta no celular, a amostra fica no pedaço livre da tela (em cima, ou à esquerda se deitado)
+    const ficha = inspecao && TP.Abas && TP.Abas.movel(), deitado = ficha && w > h;
+    camera.setViewOffset(w, h, deitado ? w * .29 : 0, ficha ? (deitado ? 0 : h * .32) : (basePx - topoPx) / 2, w, h);
     const d0 = dist + .5;
     if (!inspecao && (!T3._distBase || Math.abs(d0 - T3._distBase) > .3)) { camera.position.sub(controls.target).setLength(d0).add(controls.target); T3._distBase = d0; }
     camera.updateProjectionMatrix();
@@ -208,7 +210,7 @@ window.TP = window.TP || {};
         m.userData.e0 = m.emissive ? m.emissive.clone() : null;
         m.userData.ei0 = m.emissiveIntensity;
       });
-      c.cache[est] = a;
+      c.cache[est] = a; guardarCristais(a);
     }
     c.amostra = c.cache[est];
     c.conteudo.add(c.amostra);
@@ -334,7 +336,7 @@ window.TP = window.TP || {};
     cubos.forEach(o => { if (o !== c) o.dimAlvo = Math.max(o.dimAlvo, .92); });
     c.destino = formatoAtual === 'tabela' && !relevoAtivo ? c.pos.clone().add(new THREE.Vector3(0, 0, 1.6)) : new THREE.Vector3(0, 0, 11);
     const alvo = c.destino.clone().add(new THREE.Vector3(innerWidth > 900 ? -1.05 : 0, -.1, 0));
-    voar(alvo.clone().add(new THREE.Vector3(.5, .55, 5.6)), alvo);
+    voar(alvo.clone().add(new THREE.Vector3(.5, .55, 5.6).multiplyScalar(TP.Abas && TP.Abas.movel() ? 1.5 : 1)), alvo);
     controls.autoRotate = false;
   };
   T3.sairInspecao = function (silencioso) {
@@ -371,12 +373,26 @@ window.TP = window.TP || {};
   }
   T3.resetarVista = () => { if (inspecao) T3.sairInspecao(); else T3.formato(null, relevoAtivo); };
 
-  /* ---------- qualidade ---------- */
+  /* ---------- qualidade ----------
+     "leve" desliga o brilho (bloom) e usa menos pontos por pixel. As duas qualidades passam pelo mesmo
+     caminho (composer): desenhar direto na tela ligava a suavização 4x do navegador e ficava MAIS lento. */
   T3.qualidade = function (q) {
-    qualidade = q;
-    renderer.setPixelRatio(q === 'alta' ? Math.min(2, devicePixelRatio) : 1);
+    qualidade = q; const pr = Math.min(q === 'alta' ? 2 : 1, devicePixelRatio);
+    renderer.setPixelRatio(pr); composer.setPixelRatio(pr); bloom.enabled = q === 'alta';
     redimensionar();
   };
+  /* Cristais com refração (diamante, gases congelados) obrigam a desenhar a tabela inteira duas vezes por
+     quadro. De longe isso nem se nota: a refração só liga no elemento aberto de perto, na qualidade alta. */
+  const cristais = new Set(); let amostraPerto = null;
+  function refracao(m, on) { const r = m.userData.refr; m.transmission = on ? r.t : 0; m.transparent = on ? r.tr : true; m.opacity = on ? r.o : .62; m.needsUpdate = true; }
+  function guardarCristais(a) {
+    a.traverse(o => { const m = o.material; if (m && m.transmission > 0 && !m.userData.refr) { m.userData.refr = {t: m.transmission, tr: m.transparent, o: m.opacity}; cristais.add(m); refracao(m, false); } });
+  }
+  function ajustarRefracao() {
+    const a = qualidade === 'alta' && inspecao ? inspecao.amostra : null; if (a === amostraPerto) return; amostraPerto = a;
+    const perto = new Set(); if (a) a.traverse(o => o.material && perto.add(o.material));
+    cristais.forEach(m => { if ((m.transmission > 0) !== perto.has(m)) refracao(m, perto.has(m)); });
+  }
 
   /* ---------- eventos de ponteiro ---------- */
   function pick(ev) {
@@ -465,7 +481,7 @@ window.TP = window.TP || {};
       camera.position.lerpVectors(tween.p0, tween.p1, k); controls.target.lerpVectors(tween.a0, tween.a1, k);
       if (tween.t >= 1) tween = null;
     }
-    controls.update();
+    controls.update(); ajustarRefracao();
     TP.V.animarPoca(t);
     const sel = selecionado;
     for (const c of cubos) {
@@ -503,6 +519,6 @@ window.TP = window.TP || {};
       if (c.bohr && c.bohr.visible) c.bohr.userData.anim(t, dt);
       if (c.nuvem) c.nuvem.userData.anim(t, dt);
     }
-    if (qualidade === 'alta') composer.render(dt); else renderer.render(scene, camera);
+    composer.render(dt);
   };
 })();

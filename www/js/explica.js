@@ -286,13 +286,14 @@ window.TP = window.TP || {};
     const carga = q === 0 ? 'Átomo neutro: tem o mesmo número de prótons (+) e de elétrons (−), então as cargas se anulam.'
       : q > 0 ? `Íon positivo (carga +${q}): ele perdeu ${q} elétron${q > 1 ? 's' : ''}, então sobrou mais carga positiva.`
       : `Íon negativo (carga ${q}): ele ganhou ${-q} elétron${q < -1 ? 's' : ''} a mais.`;
-    const comum = Math.round(el.massaNum), diff = at.n - (comum - at.p);
+    // estabilidade de verdade, pela tabela NUBASE2020 (js/dados-nucleos.js)
+    const M = TP.Acel, nu = M.nuc(at.p, A), comum = M.comum(at.p), nc = comum.a - at.p, natural = comum.pct > 0;
+    const dica = A === comum.a ? '' : ` A forma ${natural ? 'mais comum' : 'que dura mais'} tem ${nc} nêutron${nc === 1 ? '' : 's'}.`;
     let estab, cls;
-    if (el.z >= 84 || el.z === 43 || el.z === 61) { estab = 'Radioativo: todos os átomos desse elemento acabam se desfazendo com o tempo.'; cls = 'instavel'; }
-    else if (diff === 0) { estab = 'Estável! É exatamente a forma mais comum desse elemento na natureza.'; cls = 'estavel'; }
-    else if (Math.abs(diff) === 1) { estab = 'Isótopo (um "irmão" com outro peso). Esse costuma ser estável, só que mais raro.'; cls = 'estavel'; }
-    else if (Math.abs(diff) === 2) { estab = 'Isótopo no limite: alguns assim são estáveis, outros são radioativos.'; cls = 'medio'; }
-    else { estab = `Instável! Com nêutrons ${diff > 0 ? 'demais' : 'de menos'}, o núcleo fica desequilibrado e se desfaz rapidinho. Experimente ${comum - at.p} nêutrons.`; cls = 'instavel'; }
+    if (!nu || !nu.visto) { estab = `Esse núcleo não se segura: tem nêutrons ${at.n > nc ? 'demais' : 'de menos'}, e ninguém nunca viu um assim.${dica}`; cls = 'instavel'; }
+    else if (nu.t === Infinity) { estab = A === comum.a ? 'Estável! É exatamente a forma mais comum desse elemento na natureza.' : `Estável! É um isótopo (um "irmão" com outro peso)${nu.pct ? `, só que mais raro: ${nu.pct.toLocaleString('pt-BR', {maximumSignificantDigits: 3})}% dos átomos de ${el.nome.toLowerCase()} são assim` : ''}.`; cls = 'estavel'; }
+    else if (M.duravel(nu)) { estab = `Radioativo, mas se desfaz muito devagar: metade some em ${M.fmtT(nu.t)}.${dica}`; cls = 'medio'; }
+    else { estab = `Radioativo: ${nu.t ? `metade desses átomos se desfaz em ${M.fmtT(nu.t)}` : 'se desfaz num instante'}.${dica}`; cls = nu.t > 3e7 ? 'medio' : 'instavel'; }
     const k = E.kid(el);
     const sup = q === 0 ? '' : (Math.abs(q) > 1 ? Math.abs(q) : '') + (q > 0 ? '+' : '−');
     info.innerHTML = `<div class="at-nome" style="--c:${TP.FAMILIAS[el.fam].cor}"><b>${esc(el.s)}<sup>${sup}</sup></b><span>Você montou: <strong>${esc(el.nome)}-${A}</strong></span></div>
@@ -366,17 +367,21 @@ window.TP = window.TP || {};
      ===================================================================== */
   const PASSOS = [
     {alvo: null, t: 'Bem-vindo ao laboratório!', d: 'Esta é a Tabela Periódica: o "cardápio" com os 118 ingredientes que formam TUDO o que existe — você, a água, o ar, as estrelas. Cada cubo é um elemento.'},
-    {alvo: '#cena', t: 'Cada cubo mostra o elemento de verdade', d: 'Dentro dos cubos estão as amostras reais: metais brilhantes, cristais, líquidos e gases acesos. Passe o mouse para ler e dê dois cliques para abrir a ficha com explicação fácil.'},
-    {alvo: '#filtros', t: 'As famílias', d: 'Cada cor é uma família de elementos parecidos. Clique numa família para acendê-la na tabela.'},
-    {alvo: '.termo', t: 'Esquente e esfrie tudo!', d: 'Arraste a temperatura e veja os elementos derreterem, ferverem ou congelarem de verdade. Os botões levam para temperaturas famosas, como a lava ou o Sol.'},
+    {alvo: '#cena', t: 'Cada cubo mostra o elemento de verdade', d: 'Dentro dos cubos estão as amostras reais: metais brilhantes, cristais, líquidos e gases acesos. Passe o mouse para ler e dê dois cliques para abrir a ficha com explicação fácil.',
+      cel: {alvo: '#btGrade', t: 'Toque em um elemento', d: 'Aparecem os botões: ver a ficha com explicação fácil, usar na câmara, no tubo ou no acelerador. Este botão troca entre a tabela grande e os cubos em 3D, com as amostras de verdade.'}},
+    {alvo: '#filtros', t: 'As famílias', d: 'Cada cor é uma família de elementos parecidos. Clique numa família para acendê-la na tabela.', cel: {d: 'Cada cor é uma família de elementos parecidos. Toque numa família para acendê-la. Deslize para o lado para ver todas.'}},
+    {alvo: '.termo', t: 'Esquente e esfrie tudo!', d: 'Arraste a temperatura e veja os elementos derreterem, ferverem ou congelarem de verdade. Os botões levam para temperaturas famosas, como a lava ou o Sol.', cel: {alvo: '#btTermo', d: 'Toque no termômetro e veja os elementos derreterem, ferverem ou congelarem. Tem até a temperatura da lava e do Sol.'}},
     {alvo: '#busca', t: 'Procure qualquer elemento', d: 'Digite o nome (ex.: ouro) e o programa leva você até ele.'},
-    {alvo: '#reator', t: 'A Câmara de Síntese', d: 'Aqui você junta elementos para criar substâncias. Por exemplo: 2 hidrogênios + 1 oxigênio = água! Arraste um cubo até aqui ou clique nele e use +1.'},
-    {alvo: '#btAprender', t: 'Aprender brincando', d: 'Aqui tem o jogo Caça ao Elemento, o Monte um Átomo, o Dicionário de palavras difíceis e onde os elementos estão no seu dia a dia. Divirta-se!'}
+    {alvo: '#reator', t: 'A Câmara de Síntese', d: 'Aqui você junta elementos para criar substâncias. Por exemplo: 2 hidrogênios + 1 oxigênio = água! Arraste um cubo até aqui ou clique nele e use +1.', cel: {tela: 'criar', alvo: '.nav-cel [data-tela=criar]', t: 'Aba Criar', d: 'Aqui você junta elementos para criar substâncias. Toque em H duas vezes, em O uma vez e depois em Sintetizar: água!'}},
+    {alvo: '#irLab', t: 'O Modo Laboratório', d: 'Uma bancada com 4 tubos de ensaio. Dá para esquentar, congelar, apertar, dar faísca e ligar a eletricidade. Um assistente conta o que falta para a reação acontecer.', cel: {alvo: '.nav-cel [data-tela=tubos]', t: 'Aba Tubos'}},
+    {alvo: '#irAcel', t: 'O Acelerador de Partículas', d: 'Aqui um elemento vira outro de verdade! Dispare partículas em um átomo, transforme chumbo em ouro e crie os elementos mais pesados da tabela. Comece pelas missões.', cel: {alvo: '.nav-cel [data-tela=acelerar]', t: 'Aba Acelerar'}},
+    {alvo: '#btAprender', t: 'Aprender brincando', d: 'Aqui tem o jogo Caça ao Elemento, o Monte um Átomo, o Dicionário de palavras difíceis e onde os elementos estão no seu dia a dia. Divirta-se!', cel: {alvo: '.nav-cel [data-tela=mais]', t: 'Aba Mais', d: 'Aqui ficam o jogo Caça ao Elemento, o Monte um Átomo, o Dicionário, os ajustes e a ajuda. Divirta-se!'}}
   ];
   let passo = 0;
   E.tour = function () { fecharMenu(); $('ajuda').hidden = true; passo = 0; $('tour').hidden = false; mostrarPasso(); };
   function mostrarPasso() {
-    const p = PASSOS[passo], luz = $('tourLuz'), caixa = $('tourCaixa');
+    const cel = TP.Abas && TP.Abas.movel(), p = cel ? Object.assign({}, PASSOS[passo], PASSOS[passo].cel) : PASSOS[passo], luz = $('tourLuz'), caixa = $('tourCaixa');
+    if (cel) TP.Abas.ir(p.tela || 'tabela');
     const alvo = p.alvo && document.querySelector(p.alvo);
     caixa.innerHTML = `<p class="tour-n">${passo + 1} de ${PASSOS.length}</p><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>
       <div class="jogo-botoes">${btVoz(p.t + '. ' + p.d)}${passo ? '<button type="button" data-acao="tourVolta">Voltar</button>' : ''}

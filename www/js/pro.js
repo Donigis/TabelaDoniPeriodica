@@ -19,7 +19,9 @@ window.TP = window.TP || {};
   P.estilo = ler('tp3d.estilo', 'vivo');
 
   /* ---------------- dados complementares ---------------- */
-  const CORRIGE = {'Humphrey':'Humphry', 'Ramsey':'Ramsay', 'Priestly':'Priestley', 'Fredrich':'Friedrich', 'Gustov Kirchoff':'Gustav Kirchhoff', 'Kirchoff':'Kirchhoff', 'Tompson':'Thompson', 'Tenant':'Tennant', 'Hatchet':'Hatchett', 'Langet':'Langlet', 'Derey':'Perey', 'Émillo':'Emilio', 'Aver von':'Auer von'};
+  const CORRIGE = {'Humphrey':'Humphry', 'Ramsey':'Ramsay', 'Priestly':'Priestley', 'Fredrich':'Friedrich', 'Gustov Kirchoff':'Gustav Kirchhoff', 'Kirchoff':'Kirchhoff', 'Tompson':'Thompson', 'Tenant':'Tennant', 'Hatchet':'Hatchett', 'Langet':'Langlet', 'Derey':'Perey', 'Émillo':'Emilio', 'Aver von':'Auer von',
+    ' and ':' e ', ', et al':' e equipe', 'U of Calif':'Universidade da Califórnia', 'Heavy Ion Research Laboratory (HIRL)':'Laboratório GSI (Alemanha)', 'GSI Helmholtz Centre for Heavy Ion Research':'Laboratório GSI (Alemanha)',
+    'Soviet Nuclear Research/ U. of Cal at Berkeley':'Dubna (URSS) e Berkeley (EUA)', 'Joint Institute for Nuclear Research':'Laboratório de Dubna (Rússia)', 'Oak Ridge National Laboratory':' Oak Ridge (EUA)', 'Lawrence Livermore National Laboratory':'Livermore (EUA) e Dubna (Rússia)', 'RIKEN':'RIKEN (Japão)'};
   P.dados = function (el) {
     const [ano, quem, en, dens, raio, ie, ox, abund] = TP.EXTRA[el.z];
     let q = quem || null;

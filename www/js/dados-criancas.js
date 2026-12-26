@@ -10,7 +10,7 @@ TP.PERIGO = [
   {nome: 'Cuidado', cor: '#ffd43b', txt: 'Pode fazer mal em certas formas ou em grande quantidade. Só adultos e cientistas devem mexer.'},
   {nome: 'Perigoso', cor: '#ff8a3d', txt: 'É venenoso, pega fogo fácil ou reage com violência. Só em laboratório, com proteção.'},
   {nome: 'Radioativo', cor: '#ff4d6d', txt: 'Solta radiação, uma energia invisível que pode machucar o corpo. Só cientistas com proteção especial.'},
-  {nome: 'Só existe em laboratório', cor: '#b197fc', txt: 'Foi criado por cientistas, átomo por átomo, e durou só uma fração de segundo.'}
+  {nome: 'Só existe em laboratório', cor: '#b197fc', txt: 'Foi criado por cientistas em quantidades minúsculas e se desfaz sozinho: alguns duram meses, outros nem um segundo.'}
 ];
 
 TP.KIDS = {
@@ -29,7 +29,7 @@ Mg:['Um metal leve que queima com uma luz branca fortíssima. As plantas usam ma
 Al:['Metal leve e prateado que não enferruja. Latinhas, papel-alumínio e partes de aviões são feitas dele. O Brasil recicla quase todas as latinhas!','Latinhas, papel-alumínio e janelas',0],
 Si:['O elemento da areia e das pedras. Bem puro, vira os chips que fazem computadores, celulares e videogames funcionarem.','Areia, vidro e chips de computador',0],
 P:['Existe uma forma branca que brilha no escuro e pega fogo sozinha no ar! Seu corpo usa fósforo nos ossos, nos dentes e no DNA.','Ossos, dentes e na lixa da caixa de fósforos',2],
-S:['Um cristal amarelo que aparece perto de vulcões. Quando queima, tem um cheiro forte, parecido com o de ovo podre.','Vulcões, ovo, cebola e borracha de pneu',1],
+S:['Um cristal amarelo que aparece perto de vulcões. Quando queima, tem cheiro de fósforo riscado; junto com o hidrogênio, vira o gás do ovo podre.','Vulcões, ovo, cebola e borracha de pneu',1],
 Cl:['Um gás verde-amarelado e venenoso, mas muito útil: limpa a água das piscinas e da torneira. Com o sódio, forma o sal.','Água da piscina, água sanitária e sal',2],
 Ar:['Um gás "preguiçoso" que não reage com nada. Fica dentro de lâmpadas e protege o metal na hora de soldar. Brilha em lilás.','No ar (quase 1%) e dentro de lâmpadas',0],
 K:['Metal macio que reage com a água soltando fogo lilás. No corpo, ajuda os músculos e o coração a funcionarem.','Banana, feijão, batata e adubos',2],
@@ -165,7 +165,7 @@ TP.GLOSSARIO = [
   ['Elemento químico', 'Um tipo de átomo. Tudo o que existe (você, a água, as pedras, o ar) é feito de apenas 118 tipos de átomos, que são os elementos desta tabela.'],
   ['Tabela periódica', 'Um "mapa" que organiza todos os elementos. Quem está na mesma coluna é parecido, como uma família.'],
   ['Número atômico', 'É a "identidade" do elemento: quantos prótons existem no núcleo do átomo. O hidrogênio tem 1, o carbono tem 6, o ouro tem 79. Mudou o número de prótons, mudou o elemento!'],
-  ['Massa atômica', 'Quanto um átomo "pesa", numa unidade minúscula chamada u. Um átomo de carbono pesa cerca de 12 u. Números entre colchetes [ ] são de elementos que se desfazem rápido.'],
+  ['Massa atômica', 'Quanto um átomo "pesa", numa unidade minúscula chamada u. Um átomo de carbono pesa cerca de 12 u. Números entre colchetes [ ] são de elementos radioativos, que não têm nenhuma forma estável.'],
   ['Próton', 'Partícula com carga elétrica positiva (+) que fica no núcleo. O número de prótons diz qual é o elemento.'],
   ['Nêutron', 'Partícula sem carga que fica no núcleo junto com os prótons, ajudando a mantê-lo unido.'],
   ['Elétron', 'Partícula levíssima com carga negativa (−) que fica em volta do núcleo. É ela que "dá as mãos" com outros átomos nas reações.'],
