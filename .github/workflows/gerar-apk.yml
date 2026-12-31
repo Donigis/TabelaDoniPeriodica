@@ -153,6 +153,7 @@ jobs:
           body: |
             **Android:** abra esta página no celular, toque no arquivo **.apk** e depois em "Instalar".
             (Se o Android perguntar, permita instalar apps desta fonte.)
+            Tem a versão 1.0.1 ou 1.0.2? Desinstale antes: elas têm outra assinatura, e o Caderno delas é apagado.
 
             **iPhone:** a Apple não deixa instalar o arquivo **.ipa** só com um toque. Ele precisa ser assinado com um Apple ID (pelo programa Sideloadly, no computador).
           files: saida/*

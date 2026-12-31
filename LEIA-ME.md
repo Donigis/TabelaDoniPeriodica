@@ -30,7 +30,8 @@ Esta pasta é o aplicativo de celular. É a mesma tabela da versão de PC, com e
 1. Passe o arquivo `TabelaDonPeriodica-<versão>.apk` para o celular (cabo USB, por exemplo), ou baixe em **Releases**, no repositório do GitHub.
 2. Abra o arquivo e toque em **Instalar**. Se aparecer *"apps desconhecidos"*, toque em **Configurações** e permita.
    Se o Google Play Protect avisar, toque em **Instalar mesmo assim**: isso é normal em aplicativos que não vêm da loja.
-3. Já tinha a "Tabela Periódica 3D"? Instale **por cima**, sem desinstalar: o Caderno e os recordes continuam lá.
+3. Já tinha a "Tabela Periódica 3D" (1.0.1 ou 1.0.2)? **Desinstale a antiga antes**, senão aparece "App não instalado". O Caderno e os recordes que estavam nela são apagados.
+   As versões antigas saíram com uma assinatura diferente a cada montagem. Da 2.0.0 em diante a assinatura é sempre a mesma: as próximas instalam por cima, sem perder nada.
 
 ## iPhone: como usar
 
@@ -79,4 +80,4 @@ O GitHub monta o APK e o arquivo do iPhone sozinho, de graça, a cada envio.
 
 O aplicativo usa **Capacitor 6** com os plugins `@capacitor/app` (botão voltar) e `@capacitor-community/text-to-speech` (voz).
 As pastas `android/`, `ios/` e `node_modules/` são criadas na hora e não precisam ser enviadas.
-O `appId` (`br.tabelaperiodica3d.app`) continua o antigo de propósito: é ele que permite atualizar sem perder o Caderno.
+O `appId` (`br.tabelaperiodica3d.app`) e a chave de `android-chave/` não podem mudar: são eles que permitem atualizar a partir da 2.0.0 sem perder o Caderno.

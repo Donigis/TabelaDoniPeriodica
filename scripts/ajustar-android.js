@@ -3,8 +3,9 @@
    · versão que aparece no celular = a do package.json (ex.: 2.0.0)
    · número interno = número da montagem (sempre maior que o anterior, assim
      o Android aceita instalar por cima)
-   · assina o APK final com a mesma chave de sempre (android-chave/), para
-     atualizar sem desinstalar e sem perder o Caderno
+   · assina o APK final com a chave fixa (android-chave/), para atualizar sem
+     desinstalar e sem perder o Caderno. (Até a 1.0.2 a chave fixa não era usada:
+     cada montagem saía com uma assinatura sorteada.)
        node scripts/ajustar-android.js <numero>
    ===================================================================== */
 const fs = require('fs'), path = require('path');
