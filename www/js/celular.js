@@ -1,9 +1,10 @@
 /* =====================================================================
    AJUSTES DO CELULAR (só existe na versão para celular)
    · qualidade gráfica "leve" na primeira vez (esquenta menos, gasta menos bateria)
-   · leitura em voz alta pelo Android (a tela do app não tem a voz do navegador)
+   · leitura em voz alta pelo próprio celular (a tela do app Android não tem a voz do navegador)
    · botão "voltar" do Android fecha janelas (e o Laboratório) antes de sair do app
    · dica para deitar o celular
+   · no navegador (iPhone), guarda a tabela no aparelho para abrir sem internet
    ===================================================================== */
 window.TP = window.TP || {};
 (function () {
@@ -16,6 +17,10 @@ window.TP = window.TP || {};
   const cap = window.Capacitor;
   const nativo = !!(cap && cap.isNativePlatform && cap.isNativePlatform());
   const P = (cap && cap.Plugins) || {};
+
+  /* ---------- sem internet (só quando aberto pelo navegador; no aplicativo os arquivos já estão dentro) ---------- */
+  if (!cap && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost'))
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 
   /* ---------- voz (plugin nativo de texto-para-fala) ---------- */
   if (nativo && P.TextToSpeech && TP.Explica) {
@@ -30,7 +35,7 @@ window.TP = window.TP || {};
       P.TextToSpeech.speak({
         text: String(txt).replace(/[₀-₉]/g, d => '₀₁₂₃₄₅₆₇₈₉'.indexOf(d)),
         lang: 'pt-BR', rate: 1.0, pitch: 1.05, volume: 1.0, category: 'ambient'
-      }).catch(() => aviso('Instale a voz em português nas configurações do Android (Saída de texto para fala).'))
+      }).catch(() => aviso('Instale a voz em português nas configurações do celular (saída de texto para fala).'))
         .finally(() => { if (botao && minha === vez) botao.classList.remove('falando'); });
     };
     TP.Explica.calar = function () {

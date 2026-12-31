@@ -38,11 +38,11 @@ window.TP = window.TP || {};
       ['Bloco', blocoDe(el)],
       [TP.VALENCIA[el.s] !== undefined ? 'Elétrons de valência' : 'Elétrons na última camada', val],
       ['Eletronegatividade (Pauling)', num(d.en)],
-      ['Densidade', d.dens === null ? '—' : num(d.dens, d.dens < .1 ? 5 : 2) + ' g/cm³'],
+      ['Densidade', d.dens === null ? '—' : num(d.dens, d.dens < .1 ? 5 : 2) + ' g/cm³' + (TP.DENS_PREVISTA(el.z) ? ' (previsão)' : '')],
       ['Raio atômico', d.raio === null ? '—' : num(d.raio, 0) + ' pm'],
       ['1ª energia de ionização', d.ie === null ? '—' : num(d.ie) + ' eV'],
       ['Estados de oxidação', d.ox.length ? d.ox.map(o => o > 0 ? '+' + o : '−' + Math.abs(o)).join(', ') : '—'],
-      ['Abundância na crosta', d.abund === null ? '—' : num(d.abund, d.abund < 1 ? 6 : 1) + ' mg/kg'],
+      ['Abundância na crosta', d.abund === null ? '—' : (d.abund < 1e-6 ? 'menos de 0,000001' : num(d.abund, d.abund < 1 ? 6 : 1)) + ' mg/kg'],
       ['Descoberta', d.antigo ? 'Antiguidade' : d.ano || '—']
     ];
     if (d.quem) l.push(['Descobridor(es)', d.quem]);
@@ -89,7 +89,7 @@ window.TP = window.TP || {};
       const k = el => { const v = M.v(el); return v === null || v === undefined ? null : (esc0(v) - a) / (b - a || 1); };
       cor = el => k(el) === null ? '#3d465c' : rampa(k(el));
       alt = el => k(el) === null ? 0 : .06 + .94 * k(el);
-      const rot = v => modo === 'ano' ? (v === 1650 ? 'Antiguidade' : v) : num(v, Math.abs(v) < .01 ? 6 : 2) + M.un;
+      const rot = v => modo === 'abund' && v < 1e-6 ? 'quase zero' : modo === 'ano' ? (v === 1650 ? 'Antiguidade' : v) : num(v, Math.abs(v) < .01 ? 6 : 2) + M.un;
       leg.innerHTML = `<span>${rot(min)}</span><b style="background:linear-gradient(90deg,${RAMPA.join(',')})"></b><span>${rot(max)}</span><span class="leg-nd"><i></i>sem dado</span>`;
     } else if (relevo) {
       alt = el => el.periodo / 7;
@@ -146,7 +146,7 @@ window.TP = window.TP || {};
     });
     campo.addEventListener('blur', () => setTimeout(() => { lista.hidden = true; }, 180));
     lista.addEventListener('pointerdown', ev => { const li = ev.target.closest('[data-z]'); if (li) { ev.preventDefault(); ir(TP.ELEMENTOS[li.dataset.z - 1]); } });
-    window.addEventListener('keydown', ev => { if (ev.key === '/' && document.activeElement !== campo) { ev.preventDefault(); campo.focus(); } });
+    window.addEventListener('keydown', ev => { if (ev.key === '/' && !(ev.target.closest && ev.target.closest('input,textarea,select'))) { ev.preventDefault(); campo.focus(); } });
   }
 
   /* ---------------- espectro ---------------- */

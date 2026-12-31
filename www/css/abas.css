@@ -19,7 +19,7 @@
   .topo{grid-row:1;grid-column:1;flex-wrap:nowrap;gap:8px;padding:6px 10px;min-height:48px}
   .topo .inicio,.modo-lab .topo .inicio{flex:1 1 auto;flex-basis:auto;min-width:0;flex-wrap:nowrap}
   .topo .modo-troca,.marca h1{display:none}
-  .marca{gap:9px}.topo .marca-icone{display:block;width:26px;height:26px;border-radius:8px}.marca-icone::after{inset:7px}
+  .marca{gap:9px;flex:0 1 auto;min-width:0}.marca>div{min-width:0}.topo .marca-icone{flex:none;display:grid;width:28px;height:28px;border-radius:8px;font-size:12.5px}
   .tela-nome{display:block;font:600 16px/1.2 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .topo .acoes{flex:none;width:auto;margin:0;flex-wrap:nowrap;gap:6px}
   .topo .acoes button{display:none;min-height:38px;padding:0 12px;font-size:13px}
@@ -89,7 +89,7 @@
   .reator-vista{aspect-ratio:auto;height:clamp(150px,30vh,300px);max-width:none;margin:0 -12px;width:auto;border-radius:0;border-width:0 0 1px}
   #cenaReator{touch-action:pan-y}
   .modo{top:8px;left:12px;right:auto}.modo button{flex:0 0 auto;padding:0 12px;min-height:38px;white-space:nowrap}
-  .reator>.formula{order:1}.reator>.unidades{order:2}.reator>.mensagem{order:3}.reator>.resultado{order:3}
+  .reator>.formula{order:1;flex:none}.reator>.unidades{order:2}.reator>.mensagem{order:3}.reator>.resultado{order:3}
   .unidades button{width:42px;height:42px;font-size:20px}
   .criar-escolha{display:block;order:4}
   .criar-escolha h3{margin:4px 0 8px;font:600 14px var(--display);color:var(--mut)}
@@ -144,6 +144,8 @@
   .fechar{width:44px;height:44px;z-index:2}
   .cad-item button,.cad-exp button{min-height:44px}
 }
+/* celular em pé: o nome divide a linha com a temperatura e o Caderno; se faltar espaço, usa duas linhas */
+@media (max-width:480px){.tela-nome{white-space:normal;line-height:1.12}body[data-tela=tabela] .tela-nome{font-size:14px}}
 @media (max-width:380px){
   .tela-nome{font-size:13.5px}.nav-cel button{font-size:11px}
   .topo .acoes button{padding:0 10px;font-size:12.5px}

@@ -4,22 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#05070d">
-<title>Tabela Periódica 3D</title>
-<meta name="claude:search" content="Tabela periódica interativa em 3D com os 118 elementos dentro de cubos de vidro, cada um mostrando a amostra real do elemento (metais, cristais, líquidos, gases e tubos de gás nobre). Inclui um laboratório de síntese onde se combinam átomos por unidades para criar água, sal, ligas e dezenas de substâncias, com controle de temperatura, modelo atômico de Bohr e caderno de descobertas. Parecido com um museu de ciências holográfico ou um simulador de química.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icones/icone-192.png">
+<link rel="apple-touch-icon" href="icones/icone-iphone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Don Periódica">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Tabela Don Periódica</title>
+<meta name="application-name" content="Tabela Don Periódica">
+<meta name="author" content="Don">
+<meta name="claude:search" content="Tabela Don Periódica: tabela periódica interativa em 3D com os 118 elementos dentro de cubos de vidro, cada um mostrando a amostra real do elemento (metais, cristais, líquidos, gases e tubos de gás nobre). Inclui um laboratório de síntese onde se combinam átomos por unidades para criar água, sal, ligas e dezenas de substâncias, com controle de temperatura, modelo atômico de Bohr e caderno de descobertas. Parecido com um museu de ciências holográfico ou um simulador de química.">
 <link rel="stylesheet" href="lib/fontes/fontes.css">
-<link rel="stylesheet" href="css/estilo.css?v=7">
-<link rel="stylesheet" href="css/pro.css?v=7">
-<link rel="stylesheet" href="css/explica.css?v=7">
-<link rel="stylesheet" href="css/laboratorio.css?v=7">
-<link rel="stylesheet" href="css/acelerador.css?v=7">
-<link rel="stylesheet" href="css/abas.css?v=7">
-<link rel="stylesheet" href="css/celular.css?v=7">
+<link rel="stylesheet" href="css/estilo.css?v=8">
+<link rel="stylesheet" href="css/pro.css?v=8">
+<link rel="stylesheet" href="css/explica.css?v=8">
+<link rel="stylesheet" href="css/laboratorio.css?v=8">
+<link rel="stylesheet" href="css/acelerador.css?v=8">
+<link rel="stylesheet" href="css/abas.css?v=8">
+<link rel="stylesheet" href="css/celular.css?v=8">
 </head>
 <body>
 
 <div id="carregando" class="carregando">
-  <div class="carregando-cubo"><span>H</span></div>
-  <p class="carregando-titulo">Tabela Periódica 3D</p>
+  <div class="carregando-cubo"><span>Dp</span></div>
+  <p class="carregando-titulo">Tabela Don Periódica<sup class="tm">™</sup></p>
   <p id="carregandoTxt" class="carregando-txt">Preparando o laboratório…</p>
   <div class="carregando-barra"><i id="carregandoBarra"></i></div>
 </div>
@@ -27,9 +36,9 @@
 <header class="topo">
   <div class="inicio">
   <div class="marca">
-    <span class="marca-icone" aria-hidden="true"></span>
+    <span class="marca-icone" aria-hidden="true">Dp</span>
     <div>
-      <h1>Tabela Periódica 3D</h1>
+      <h1>Tabela Don Periódica<sup class="tm">™</sup></h1>
       <p>Laboratório de síntese em tempo real</p>
     </div>
   </div>
@@ -166,57 +175,57 @@
       <li><b>Colecionar</b>: cada substância que você cria vai para o <b>Caderno de Descobertas</b>, que também dá dicas de receitas.</li>
     </ol>
     <p class="ajuda-nota so-pc">Atalhos: <kbd>Enter</kbd> sintetiza · <kbd>Esc</kbd> fecha janelas · <kbd>Delete</kbd> esvazia a câmara · <kbd>/</kbd> busca.</p>
+    <details class="ajuda-fontes"><summary>De onde vêm os dados e licenças</summary>
+      <p><b>Dados:</b> massas atômicas da IUPAC; pontos de fusão e ebulição do CRC Handbook e do PubChem; linhas de luz do NIST; núcleos do NUBASE2020 e do AME2020; demais propriedades do pacote aberto mendeleev. O que é estimativa ou previsão vem marcado na ficha.</p>
+      <p><b>Programas de outras pessoas usados aqui:</b> Three.js (licença MIT) e as letras Sora e Inter (licença SIL OFL 1.1). Eles continuam sendo dos seus autores.</p>
+      <p>Feito para estudar. Não faça em casa as experiências perigosas: aqui elas são só simulação.</p></details>
+    <p class="ajuda-nota marca-nota" data-marca-aviso></p>
   </div>
 </div>
 
 <div id="arrasto" class="arrasto" hidden></div>
 <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
 
-<!-- ?v=7 força o navegador a carregar a versão nova dos arquivos (evita ficar com a antiga em cache) -->
-<script src="js/dados-elementos.js?v=7"></script>
-<script src="js/dados-substancias.js?v=7"></script>
-<script src="js/quimica.js?v=7"></script>
-<script src="js/dados-extra.js?v=7"></script>
-<script src="js/dados-criancas.js?v=7"></script>
-<script src="js/dados-nucleos.js?v=7"></script>
-<script src="js/dados-acelerador.js?v=7"></script>
-<script src="js/acelerador.js?v=7"></script>
-<script src="js/dados-lab.js?v=7"></script>
-<script src="js/lab-quimica.js?v=7"></script>
-<script src="js/audio.js?v=7"></script>
-<script src="js/orbitais.js?v=7"></script>
-<script src="js/pro.js?v=7"></script>
-<script src="js/visuais.js?v=7"></script>
-<script src="js/tabela.js?v=7"></script>
-<script src="js/reator.js?v=7"></script>
-<script src="js/explica.js?v=7"></script>
-<script src="js/lab-cena.js?v=7"></script>
-<script src="js/lab-ui.js?v=7"></script>
-<script src="js/acelerador-ui.js?v=7"></script>
-<script src="js/abas.js?v=7"></script>
-<script src="js/celular.js?v=7"></script>
-<script src="js/app.js?v=7"></script>
+<!-- ?v=8 força o navegador a carregar a versão nova dos arquivos (evita ficar com a antiga em cache) -->
+<script src="js/marca.js?v=8"></script>
+<script src="js/dados-elementos.js?v=8"></script>
+<script src="js/dados-substancias.js?v=8"></script>
+<script src="js/quimica.js?v=8"></script>
+<script src="js/dados-extra.js?v=8"></script>
+<script src="js/dados-criancas.js?v=8"></script>
+<script src="js/dados-nucleos.js?v=8"></script>
+<script src="js/dados-acelerador.js?v=8"></script>
+<script src="js/acelerador.js?v=8"></script>
+<script src="js/dados-lab.js?v=8"></script>
+<script src="js/lab-quimica.js?v=8"></script>
+<script src="js/audio.js?v=8"></script>
+<script src="js/orbitais.js?v=8"></script>
+<script src="js/pro.js?v=8"></script>
+<script src="js/visuais.js?v=8"></script>
+<script src="js/tabela.js?v=8"></script>
+<script src="js/reator.js?v=8"></script>
+<script src="js/explica.js?v=8"></script>
+<script src="js/lab-cena.js?v=8"></script>
+<script src="js/lab-ui.js?v=8"></script>
+<script src="js/acelerador-ui.js?v=8"></script>
+<script src="js/abas.js?v=8"></script>
+<script src="js/celular.js?v=8"></script>
+<script src="js/app.js?v=8"></script>
 
-<script type="importmap">
-{ "imports": {
-  "three": "./lib/three/three.module.js",
-  "three/addons/": "./lib/three/addons/"
-} }
-</script>
 <script type="module">
   const txt = document.getElementById('carregandoTxt');
   try {
     txt.textContent = 'Carregando o motor 3D (Three.js)…';
-    const THREE = await import('three');
+    const THREE = await import('./lib/three/three.module.js');
     const [oc, re, rb, bu, ec, rp, ub, op] = await Promise.all([
-      import('three/addons/controls/OrbitControls.js'),
-      import('three/addons/environments/RoomEnvironment.js'),
-      import('three/addons/geometries/RoundedBoxGeometry.js'),
-      import('three/addons/utils/BufferGeometryUtils.js'),
-      import('three/addons/postprocessing/EffectComposer.js'),
-      import('three/addons/postprocessing/RenderPass.js'),
-      import('three/addons/postprocessing/UnrealBloomPass.js'),
-      import('three/addons/postprocessing/OutputPass.js')
+      import('./lib/three/addons/controls/OrbitControls.js'),
+      import('./lib/three/addons/environments/RoomEnvironment.js'),
+      import('./lib/three/addons/geometries/RoundedBoxGeometry.js'),
+      import('./lib/three/addons/utils/BufferGeometryUtils.js'),
+      import('./lib/three/addons/postprocessing/EffectComposer.js'),
+      import('./lib/three/addons/postprocessing/RenderPass.js'),
+      import('./lib/three/addons/postprocessing/UnrealBloomPass.js'),
+      import('./lib/three/addons/postprocessing/OutputPass.js')
     ]);
     window.THREE = THREE;
     TP.LIB = {

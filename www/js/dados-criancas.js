@@ -89,7 +89,7 @@ Hf:['Segura nêutrons nas usinas nucleares e está dentro dos processadores de c
 Ta:['O corpo não rejeita o tântalo, e ele guarda energia em pecinhas dentro do celular.','Celulares e implantes',0],
 W:['É o metal que aguenta mais calor: só derrete a 3422 °C! Era o fiozinho que brilhava dentro das lâmpadas antigas.','Lâmpadas antigas e brocas',0],
 Re:['Um dos elementos mais raros da Terra. Aguenta o calor das turbinas de avião.','Motores de avião',1],
-Os:['O elemento mais denso que existe: um cubinho de ósmio pesa o dobro de um cubinho igual de chumbo!','Pontas de canetas-tinteiro',2],
+Os:['O elemento mais denso da natureza: um cubinho de ósmio pesa o dobro de um cubinho igual de chumbo!','Pontas de canetas-tinteiro',2],
 Ir:['Quase nada consegue corroê-lo. Uma camada de irídio nas rochas conta a história do asteroide que acabou com os dinossauros.','Velas de ignição e pontas de caneta',0],
 Pt:['Metal precioso e brilhante, mais raro que o ouro. Limpa a fumaça dos carros e vira joias.','Joias e catalisadores de carro',0],
 Au:['O metal amarelo e brilhante das joias, medalhas e tesouros. Nunca enferruja!','Joias, medalhas e dentro de eletrônicos',0],
@@ -156,7 +156,7 @@ Ni:'Estou nas moedas e nas pias de inox.', Sn:'Cubro as latas de conserva e viro
 Ra:'Brilhava no escuro nos ponteiros de relógios antigos.', P:'Estou nos seus ossos e na lixa da caixa de fósforos.',
 Co:'Dou a cor azul a vidros e azulejos.', Cr:'Deixo as torneiras brilhando como espelho.',
 Bi:'Formo cristais em escadinha com as cores do arco-íris.', Md:'Meu nome homenageia o criador da tabela periódica.',
-Xe:'Brilho em azul nos faróis de carros.', Sr:'Faço o vermelho dos fogos de artifício.', Os:'Sou o elemento mais denso de todos.'
+Xe:'Brilho em azul nos faróis de carros.', Sr:'Faço o vermelho dos fogos de artifício.', Os:'Sou o elemento mais denso da natureza.'
 };
 
 /* Dicionário de palavras difíceis (usado na ficha e no Dicionário) */

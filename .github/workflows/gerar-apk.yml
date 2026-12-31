@@ -1,34 +1,36 @@
 # =====================================================================
-#  GERAR APK — Tabela Periódica 3D
+#  GERAR APLICATIVOS — Tabela Don Periódica (Android e iPhone)
 #  Roda sozinho a cada envio de arquivos para o GitHub (ou pelo botão
-#  "Run workflow" na aba Actions). No fim, o APK aparece:
-#    · na aba "Releases" do repositório (dá para baixar direto no celular)
-#    · e em Actions → (a execução) → Artifacts
+#  "Run workflow" na aba Actions). No fim, os arquivos aparecem na aba
+#  "Releases" do repositório:
+#    · TabelaDonPeriodica-<versão>.apk          → Android
+#    · TabelaDonPeriodica-iPhone-<versão>.ipa   → iPhone (sem assinatura da Apple)
+#  Não mude o nome deste arquivo: o número da montagem voltaria para 1 e o
+#  Android não aceitaria instalar por cima.
 # =====================================================================
-name: Gerar APK
+name: Gerar aplicativos
 
 on:
   push:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   apk:
+    name: Android (APK)
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 30
+    outputs:
+      versao: ${{ steps.v.outputs.versao }}
     steps:
       - name: Baixar os arquivos do repositório
         uses: actions/checkout@v4
 
-      - name: Achar a pasta do aplicativo
-        run: |
-          if [ -f package.json ] && [ -f capacitor.config.json ]; then DIR=.;
-          elif [ -f ParaCelular/package.json ]; then DIR=ParaCelular;
-          else echo "Não achei o package.json do aplicativo."; exit 1; fi
-          echo "APP=$DIR" >> "$GITHUB_ENV"
-          echo "Pasta do aplicativo: $DIR"
+      - name: Descobrir a versão
+        id: v
+        run: echo "versao=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
 
       - name: Instalar Node.js
         uses: actions/setup-node@v4
@@ -36,72 +38,122 @@ jobs:
           node-version: 20
 
       - name: Instalar Java 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 17
 
       - name: Instalar dependências
-        working-directory: ${{ env.APP }}
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
-      - name: Atualizar com a versão de PC (se ela também estiver no repositório)
-        working-directory: ${{ env.APP }}
-        run: |
-          if [ -f ../index.html ] && [ -f ../js/app.js ]; then node scripts/copiar-do-pc.js; else echo "Usando a pasta www como está."; fi
-
-      - name: Colocar Three.js e fontes dentro do aplicativo (funciona sem internet)
-        working-directory: ${{ env.APP }}
+      - name: Colocar Three.js e letras dentro do aplicativo (funciona sem internet)
         run: npm run preparar
 
       - name: Criar o projeto Android
-        working-directory: ${{ env.APP }}
         run: |
           rm -rf android
           npx cap add android
           node scripts/ajustar-android.js "${{ github.run_number }}"
 
       - name: Criar ícones e tela de abertura
-        working-directory: ${{ env.APP }}
         run: |
           npx --yes @capacitor/assets@3.0.5 generate --android \
             --iconBackgroundColor '#05070d' --iconBackgroundColorDark '#05070d' \
             --splashBackgroundColor '#05070d' --splashBackgroundColorDark '#05070d'
           npx cap sync android
 
-      - name: Usar sempre a mesma assinatura (para atualizar sem desinstalar)
-        working-directory: ${{ env.APP }}
-        run: |
-          mkdir -p ~/.android
-          if [ -f android-chave/debug.keystore ]; then
-            cp android-chave/debug.keystore ~/.android/debug.keystore
-            if keytool -list -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey > /dev/null; then
-              echo "Assinatura fixa pronta."
-            else
-              echo "A chave não abriu; o Android Studio vai criar uma nova."; rm -f ~/.android/debug.keystore
-            fi
-          fi
-
       - name: Montar o APK
-        working-directory: ${{ env.APP }}/android
         run: |
+          cd android
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleRelease --no-daemon
           mkdir -p ../saida
-          cp app/build/outputs/apk/debug/app-debug.apk ../saida/TabelaPeriodica3D.apk
+          cp app/build/outputs/apk/release/app-release.apk "../saida/TabelaDonPeriodica-${{ steps.v.outputs.versao }}.apk"
 
-      - name: Guardar o APK em Artifacts
+      - name: Conferir a assinatura e a versão
+        run: |
+          F="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          "$F/apksigner" verify --verbose --print-certs saida/*.apk
+          "$F/aapt" dump badging saida/*.apk | grep -E "^package|application-label:|sdkVersion|debuggable" || true
+
+      - name: Guardar o APK
         uses: actions/upload-artifact@v4
         with:
-          name: TabelaPeriodica3D-apk
-          path: ${{ env.APP }}/saida/TabelaPeriodica3D.apk
+          name: android
+          path: saida/*.apk
+          if-no-files-found: error
 
-      - name: Publicar o APK em Releases
+  iphone:
+    name: iPhone (IPA sem assinatura)
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - name: Baixar os arquivos do repositório
+        uses: actions/checkout@v4
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar dependências
+        run: npm ci --no-audit --no-fund
+
+      - name: Criar o projeto do iPhone
+        run: |
+          npm run preparar
+          rm -rf ios
+          npx cap add ios
+          npx --yes @capacitor/assets@3.0.5 generate --ios \
+            --iconBackgroundColor '#05070d' --iconBackgroundColorDark '#05070d' \
+            --splashBackgroundColor '#05070d' --splashBackgroundColorDark '#05070d'
+          npx cap sync ios
+          node scripts/ajustar-iphone.js "${{ github.run_number }}"
+
+      - name: Montar o aplicativo
+        run: |
+          set -o pipefail
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath montagem \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build | tail -40
+          VERSAO="$(node -p "require('./package.json').version")"
+          mkdir -p saida Payload
+          cp -R montagem/Build/Products/Release-iphoneos/App.app Payload/
+          test -f Payload/App.app/public/index.html
+          zip -qry "saida/TabelaDonPeriodica-iPhone-$VERSAO.ipa" Payload
+          plutil -p Payload/App.app/Info.plist | grep -E "CFBundle(DisplayName|Identifier|ShortVersion|Version)|MinimumOS"
+
+      - name: Guardar o arquivo do iPhone
+        uses: actions/upload-artifact@v4
+        with:
+          name: iphone
+          path: saida/*.ipa
+          if-no-files-found: error
+
+  publicar:
+    name: Publicar em Releases
+    needs: [apk, iphone]
+    # publica o APK mesmo que a parte do iPhone falhe
+    if: ${{ !cancelled() && needs.apk.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Juntar os arquivos
+        uses: actions/download-artifact@v4
+        with:
+          path: saida
+          merge-multiple: true
+
+      - name: Publicar
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.${{ github.run_number }}
-          name: Tabela Periódica 3D — versão 1.0.${{ github.run_number }}
+          tag_name: v${{ needs.apk.outputs.versao }}
+          name: Tabela Don Periódica ${{ needs.apk.outputs.versao }}
           body: |
-            Para instalar: abra esta página no celular, toque em **TabelaPeriodica3D.apk** e depois em "Instalar".
+            **Android:** abra esta página no celular, toque no arquivo **.apk** e depois em "Instalar".
             (Se o Android perguntar, permita instalar apps desta fonte.)
-          files: ${{ env.APP }}/saida/TabelaPeriodica3D.apk
+
+            **iPhone:** a Apple não deixa instalar o arquivo **.ipa** só com um toque. Ele precisa ser assinado com um Apple ID (pelo programa Sideloadly, no computador).
+          files: saida/*
+          fail_on_unmatched_files: true

@@ -46,7 +46,7 @@ window.TP = window.TP || {};
   ];
   /* frase para qualquer valor: vale a primeira linha cujo limite for maior que o valor */
   L.REF_TEMP = [
-    [1, 'o frio máximo possível no universo'], [60, 'mais frio que a superfície de Plutão'], [120, 'frio de nitrogênio líquido'], [200, 'mais frio que a Antártida no inverno'],
+    [1, 'o frio máximo possível no universo'], [44, 'mais frio que a superfície de Plutão'], [120, 'frio de nitrogênio líquido'], [200, 'mais frio que a Antártida no inverno'],
     [273.15, 'frio de congelador'], [288, 'frio de geladeira'], [308, 'temperatura de uma sala'], [333, 'água de banho bem quente'], [373.15, 'quase fervendo'],
     [380, 'água fervendo'], [425, 'mais quente que água fervendo'], [523, 'forno de assar bolo'], [773, 'forno de pizza'], [1073, 'brasa vermelha de churrasco'], [1573, 'lava de vulcão'], [1811, 'quase derretendo ferro'],
     [2073, 'forno que derrete ferro'], [3300, 'filamento de lâmpada antiga'], [4500, 'arco de solda elétrica'], [Infinity, 'superfície do Sol']
@@ -215,7 +215,7 @@ window.TP = window.TP || {};
     titulo: 'Bola de futebol de carbono!', explicacaoSimples: 'A faísca vaporiza o grafite e, com pouco ar em volta, 60 átomos se fecham numa bolinha perfeita.', analogia: 'Tem o mesmo desenho de uma bola de futebol: 12 pentágonos e 20 hexágonos.'},
   {id: 'acetileno-arco', r: {C: 2, H: 2}, p: {acetileno: 1}, exato: true, tempMin: C(2000), tipoEnergia: 'endo',
     titulo: 'Acetileno criado no calor do arco!', explicacaoSimples: 'Só um calor de arco elétrico faz o carbono e o hidrogênio se juntarem direto neste gás.', analogia: 'É o gás do maçarico de solda.'},
-  {id: 'sic-sintese', r: {Si: 1, C: 1}, p: {sic: 1}, tempMin: C(1600), tipoEnergia: 'endo',
+  {id: 'sic-sintese', r: {Si: 1, C: 1}, p: {sic: 1}, tempMin: C(1600), tipoEnergia: 'exo',
     titulo: 'Carborundum criado!', explicacaoSimples: 'Silício e carbono se prendem numa rede quase tão dura quanto o diamante.', analogia: 'É o pó áspero das lixas e dos discos que cortam pedra.'},
   {id: 'sic-areia', r: {sio2: 1, C: 3}, p: {sic: 1, co: 2}, tempMin: C(1700), tipoEnergia: 'endo', toxico: true,
     titulo: 'Areia + carvão = lixa!', explicacaoSimples: 'O carbono rouba o oxigênio da areia e ainda se junta ao silício que sobrou.', analogia: 'É assim que se fabrica lixa desde 1891.'},
@@ -268,7 +268,7 @@ window.TP = window.TP || {};
     titulo: 'Alumínio fabricado!', explicacaoSimples: 'Com muito calor e muita eletricidade, o oxigênio larga o alumínio, que escorre líquido no fundo.', analogia: 'Reciclar uma latinha gasta só 5% dessa energia. Por isso vale tanto a pena!'},
   {id: 'fe3o4-sintese', r: {Fe: 3, O: 4}, p: {fe3o4: 1}, tempMin: C(570), tipoEnergia: 'exo',
     titulo: 'Magnetita criada (um ímã natural)!', explicacaoSimples: 'Bem quente, o ferro reage depressa com o oxigênio e cria uma casca preta e magnética.', analogia: 'É a pedra das primeiras bússolas, e a casquinha preta do ferro recém-forjado.'},
-  {id: 'fe3o4-ferrugem', r: {fe2o3: 4, Fe: 1}, p: {fe3o4: 3}, tempMin: C(570), tipoEnergia: 'endo',
+  {id: 'fe3o4-ferrugem', r: {fe2o3: 4, Fe: 1}, p: {fe3o4: 3}, tempMin: C(570), tipoEnergia: 'exo',
     titulo: 'Ferrugem virou magnetita!', explicacaoSimples: 'Muito quente, a ferrugem divide o oxigênio com o ferro que sobrou e os dois viram um pó preto e magnético.', analogia: 'É a casquinha preta que protege as panelas de ferro.'},
   {id: 'fe3o4-sobras', r: {fe2o3: 1, Fe: 1, O: 1}, p: {fe3o4: 1}, tempMin: C(570), prio: 1, tipoEnergia: 'exo',
     titulo: 'Magnetita criada (um ímã natural)!', explicacaoSimples: 'A ferrugem, o ferro e o oxigênio que sobraram se juntaram num mineral preto que o ímã puxa.', analogia: 'É a pedra das primeiras bússolas.'},
@@ -278,7 +278,7 @@ window.TP = window.TP || {};
     titulo: 'O cobre ficou preto!', explicacaoSimples: 'Quente, o cobre brilhante se cobre de uma casca preta: o cobre juntou-se ao oxigênio.', analogia: 'É o escurecido das panelas de cobre no fogão.'},
   {id: 'cu2o-sintese', r: {Cu: 2, O: 1}, p: {cu2o: 1}, tempMin: C(1025), tipoEnergia: 'exo',
     titulo: 'Cobre vermelho-rubi!', explicacaoSimples: 'Muito quente, o cobre segura só metade do oxigênio e vira um cristal vermelho.', analogia: 'É a tinta do fundo dos navios, que espanta cracas e algas.'},
-  {id: 'cu2o-mistura', r: {cuo: 1, Cu: 1}, p: {cu2o: 1}, tempMin: C(1025), tipoEnergia: 'endo',
+  {id: 'cu2o-mistura', r: {cuo: 1, Cu: 1}, p: {cu2o: 1}, tempMin: C(1025), tipoEnergia: 'exo',
     titulo: 'O preto virou vermelho!', explicacaoSimples: 'Muito quente, o óxido preto divide seu oxigênio com o cobre puro e os dois ficam vermelhos.', analogia: 'É dividir o lanche com quem não trouxe: cada um fica com metade.'},
   {id: 'zno-sintese', r: {Zn: 1, O: 1}, p: {zno: 1}, tempMin: C(500), tipoEnergia: 'exo', violencia: 1,
     titulo: 'Óxido de zinco criado!', explicacaoSimples: 'O zinco queima com chama verde-azulada e solta flocos brancos.', analogia: 'É a pomada branca contra assaduras e o protetor solar do nariz.'},

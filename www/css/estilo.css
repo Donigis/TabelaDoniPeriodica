@@ -43,8 +43,10 @@ kbd{font:600 12px var(--texto);background:rgba(255,255,255,.08);border:1px solid
   background:linear-gradient(180deg,rgba(10,16,28,.95),rgba(8,12,22,.85));position:relative;z-index:5;flex-wrap:wrap}
 .marca{display:flex;align-items:center;gap:12px;flex:none}
 .marca-icone{width:34px;height:34px;border-radius:9px;border:1.5px solid rgba(140,220,255,.6);
-  background:linear-gradient(145deg,rgba(94,231,255,.25),rgba(169,139,255,.12));box-shadow:0 0 18px rgba(94,231,255,.35);position:relative}
-.marca-icone::after{content:'';position:absolute;inset:9px;border-radius:50%;background:radial-gradient(circle,#fff,var(--ciano) 45%,transparent 70%)}
+  background:linear-gradient(145deg,#22b8ff,#8a4dff);box-shadow:0 0 18px rgba(94,231,255,.35);display:grid;place-items:center;font:700 15px/1 var(--display);color:#fff}
+.tm{font-size:.5em;font-weight:500;vertical-align:super;line-height:0;margin-left:.15em;opacity:.8}
+.marca-nota{margin:16px 0 0;color:var(--mut);font-size:12.5px;text-align:center}
+.ajuda-fontes{margin:16px 0 0;font-size:13px;color:var(--mut)}.ajuda-fontes summary{cursor:pointer;color:var(--ciano);padding:6px 0}.ajuda-fontes p{margin:6px 0}
 .marca h1{font-size:18px;line-height:1.1}
 .marca p{margin:2px 0 0;color:var(--mut);font-size:12.5px}
 .termo{flex:1;display:grid;grid-template-columns:auto minmax(140px,1fr) auto;grid-template-areas:"r s v" "p p c";align-items:center;gap:4px 12px;max-width:760px}

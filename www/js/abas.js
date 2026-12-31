@@ -16,7 +16,7 @@ window.TP = window.TP || {};
   const mq = window.matchMedia('(max-width:980px)');
   A.movel = () => mq.matches;
 
-  const TELAS = [['tabela', '▦', 'Tabela', 'Tabela Periódica'], ['criar', '⚗️', 'Criar', 'Criar substâncias'], ['tubos', '🧪', 'Tubos', 'Tubos de ensaio'], ['acelerar', '⚛️', 'Acelerar', 'Acelerador de partículas'], ['mais', '☰', 'Mais', 'Aprender e ajustes']];
+  const TELAS = [['tabela', '▦', 'Tabela', 'Tabela Don Periódica'], ['criar', '⚗️', 'Criar', 'Criar substâncias'], ['tubos', '🧪', 'Tubos', 'Tubos de ensaio'], ['acelerar', '⚛️', 'Acelerar', 'Acelerador de partículas'], ['mais', '☰', 'Mais', 'Aprender e ajustes']];
   const COMUNS = ['H', 'O', 'C', 'N', 'Na', 'Cl', 'Fe', 'Cu', 'S', 'Mg', 'Al', 'Ca', 'K', 'Zn', 'Si', 'F', 'Ag', 'Au', 'Sn', 'Pb', 'P', 'Ti', 'Br'];
   const IDEIAS = ['agua', 'nacl', 'co2', 'nh3', 'ch4', 'h2o2', 'fe2o3', 'o3'];
   let atual = 'tabela', grande = false, filtro = null, T = 298.15, sel = null;
@@ -97,7 +97,8 @@ window.TP = window.TP || {};
       ${c('📖', 'Dicionário', 'Palavras difíceis explicadas', 'data-acao="dicionario"')}${c('📓', 'Caderno', 'Tudo o que você já descobriu', 'data-mais="caderno"')}</div>
       <h2>Onde os elementos estão?</h2><div class="dia-chips">${Object.entries(TP.DIA_A_DIA).map(([k, d]) => `<button type="button" data-dia="${k}">${esc(d.nome)}</button>`).join('')}</div>
       <h2>Ajustes</h2><div class="mais-lista">${c('🔊', '<span id="maisSom"></span>', 'Toque para mudar', 'data-mais="som"')}${c('✨', '<span id="maisQual"></span>', 'Leve gasta menos bateria', 'data-mais="qualidade"')}
-      ${c('👋', 'Tour guiado', 'Conheça cada parte do app', 'data-acao="tour"')}${c('❓', 'Ajuda', 'Como usar', 'data-mais="ajuda"')}</div></section>`);
+      ${c('👋', 'Tour guiado', 'Conheça cada parte do app', 'data-acao="tour"')}${c('❓', 'Ajuda', 'Como usar', 'data-mais="ajuda"')}</div>
+      <p class="marca-nota">${esc(TP.MARCA.aviso)}</p></section>`);
     $('mais').addEventListener('click', e => {
       const b = e.target.closest('[data-mais]'); if (!b) return; const k = b.dataset.mais;
       if (k === 'guiados') { A.ir('tubos'); const x = document.querySelector('#labAssist [data-l=experimentos]'); if (x) x.click(); }

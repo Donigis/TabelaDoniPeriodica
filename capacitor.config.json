@@ -1,6 +1,6 @@
 {
   "appId": "br.tabelaperiodica3d.app",
-  "appName": "Tabela Periódica 3D",
+  "appName": "Don Periódica",
   "webDir": "www",
   "backgroundColor": "#05070d",
   "android": {
@@ -9,5 +9,10 @@
   },
   "server": {
     "androidScheme": "https"
+  },
+  "ios": {
+    "backgroundColor": "#05070d",
+    "contentInset": "never",
+    "scrollEnabled": false
   }
 }

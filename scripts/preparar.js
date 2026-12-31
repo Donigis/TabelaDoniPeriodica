@@ -6,6 +6,7 @@
    ===================================================================== */
 const fs = require('fs');
 const path = require('path');
+const {threeSemMapa, gerarOffline} = require('./comum.js');
 
 const RAIZ = path.resolve(__dirname, '..');
 const NM = path.join(RAIZ, 'node_modules');
@@ -34,6 +35,7 @@ function addon(rel) {
   for (const m of txt.matchAll(/(?:import|export)[^'"]*?from\s*['"](\.{1,2}\/[^'"]+)['"]/g)) addon(path.posix.join(path.posix.dirname(rel), m[1]));
 }
 entradas.forEach(addon);
+threeSemMapa();
 console.log(`Three.js: ${feitos.size} complementos copiados.`);
 
 // 2) Fontes Sora e Inter (latin + latin-ext, para os acentos)
@@ -53,4 +55,5 @@ for (const [pac, familia, pesos] of FONTES) {
   }
 }
 fs.writeFileSync(path.join(LIB, 'fontes', 'fontes.css'), css);
+gerarOffline();
 console.log('Fontes copiadas. Pronto: www/ funciona sem internet.');
